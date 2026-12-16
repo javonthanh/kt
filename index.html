@@ -1285,12 +1285,12 @@
                 const info = getWeekAndDayInfo(item.date);
                 const sessionLabel = item.session === 'ALL' ? 'Cả ngày' : `Buổi ${item.session}`;
                 const periodLabel = item.period === 'ALL' ? 'Tất cả tiết' : `Tiết ${item.period}`;
-                    <td class="py-3 px-4 text-slate-700">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <span>${escapeHTML(item.reason)}</span>
-                            ${item.isAutoHoliday ? '<span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Lễ quy định</span>' : ''}
-                        </div>
-                    </td>
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-3 text-center text-slate-500 font-medium">${idx + 1}</td>
+                    <td class="py-3 px-4 font-semibold text-slate-800">${formatDateVN(info.dateObj)}</td>
                     <td class="py-3 px-3 text-center">
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${info.inRange ? 'bg-slate-100 text-slate-700' : 'bg-amber-100 text-amber-800'}">
                             ${info.dayName} (Tuần ${info.weekNum})
@@ -1301,7 +1301,12 @@
                             ${sessionLabel}${item.session !== 'ALL' ? ' - ' + periodLabel : ''}
                         </span>
                     </td>
-                    <td class="py-3 px-4 text-slate-700">${escapeHTML(item.reason)}</td>
+                    <td class="py-3 px-4 text-slate-700">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span>${escapeHTML(item.reason)}</span>
+                            ${item.isAutoHoliday ? '<span class="text-[10px] font-semibold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Lễ quy định</span>' : ''}
+                        </div>
+                    </td>
                     <td class="py-3 px-3 text-center">
                         <div class="flex items-center justify-center gap-1.5">
                             <button onclick="openLeaveModal('${item.id}')" title="Sửa" class="p-1.5 text-slate-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">
