@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,40 +45,49 @@
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+
         .tkb-cell {
             transition: all 0.15s ease-in-out;
         }
+
         .tkb-cell:hover {
             transform: translateY(-1px);
             box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.12);
         }
     </style>
 </head>
+
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    </div>
 
     <!-- Top Header -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary-600 text-white flex items-center justify-center shadow-sm shrink-0">
                         <i class="fa-solid fa-chalkboard-user text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">THỐNG KÊ TIẾT DẠY LỚP CÓ HỌC SINH KHUYẾT TẬT</h1>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">THỐNG KÊ TIẾT DẠY LỚP CÓ
+                            HỌC SINH KHUYẾT TẬT</h1>
                         <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
                             Tự động lưu trữ cục bộ (LocalStorage) & Xuất biểu mẫu Word chuẩn
@@ -87,20 +97,25 @@
 
                 <!-- Action Toolbar -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="confirmResetAllData()" class="px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
+                    <button onclick="confirmResetAllData()"
+                        class="px-3 py-2 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
                         <i class="fa-solid fa-rotate-left"></i>
                         <span>Xóa làm mới</span>
                     </button>
-                    <button onclick="exportBackupJSON()" class="px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
+                    <button onclick="exportBackupJSON()"
+                        class="px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
                         <i class="fa-solid fa-download text-slate-500"></i>
                         <span>Sao lưu JSON</span>
                     </button>
-                    <label class="px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+                    <label
+                        class="px-3 py-2 text-xs font-medium text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-upload text-slate-500"></i>
                         <span>Khôi phục JSON</span>
-                        <input type="file" id="json-restore-input" accept=".json" class="hidden" onchange="importBackupJSON(event)">
+                        <input type="file" id="json-restore-input" accept=".json" class="hidden"
+                            onchange="importBackupJSON(event)">
                     </label>
-                    <button onclick="openExportWordModal()" class="px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                    <button onclick="openExportWordModal()"
+                        class="px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-word"></i>
                         <span>Xuất Word</span>
                     </button>
@@ -117,9 +132,11 @@
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-sliders text-primary-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">1. Nhập thông tin lịch giảng dạy lớp có HSKT <span class="text-rose-400">*</span></h2>
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">1. Nhập thông tin lịch giảng
+                        dạy lớp có HSKT <span class="text-rose-400">*</span></h2>
                 </div>
-                <span id="save-status-badge" class="text-xs bg-slate-700 text-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span id="save-status-badge"
+                    class="text-xs bg-slate-700 text-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
                     <i class="fa-solid fa-check"></i> Đã lưu
                 </span>
             </div>
@@ -127,7 +144,8 @@
             <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
                 <!-- Đơn vị -->
                 <div class="lg:col-span-4">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Đơn vị <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Đơn vị <span
+                            class="text-rose-500">*</span></label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fa-solid fa-school text-sm"></i>
@@ -139,7 +157,8 @@
 
                 <!-- Địa danh ký -->
                 <div class="lg:col-span-2">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Địa danh ký <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Địa danh ký <span
+                            class="text-rose-500">*</span></label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fa-solid fa-location-dot text-sm"></i>
@@ -151,7 +170,8 @@
 
                 <!-- Giáo viên giảng dạy -->
                 <div class="lg:col-span-3">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Giáo viên giảng dạy <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Giáo viên giảng dạy <span
+                            class="text-rose-500">*</span></label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fa-solid fa-user-tie text-sm"></i>
@@ -163,7 +183,8 @@
 
                 <!-- Bộ môn -->
                 <div class="lg:col-span-3">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Bộ môn <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Bộ môn <span
+                            class="text-rose-500">*</span></label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
                             <i class="fa-solid fa-book-open text-sm"></i>
@@ -175,21 +196,24 @@
 
                 <!-- Tuần bắt đầu -->
                 <div class="lg:col-span-3">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tuần bắt đầu <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tuần bắt đầu <span
+                            class="text-rose-500">*</span></label>
                     <input type="number" id="cfg-start-week" min="1" max="52" placeholder="VD: 1"
                         class="w-full px-3.5 py-2 text-sm font-medium border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
                 </div>
 
                 <!-- Ngày bắt đầu tuần học đầu tiên -->
                 <div class="lg:col-span-3">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Ngày bắt đầu (Thứ 2 tuần đầu) <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Ngày bắt đầu (Thứ 2 tuần
+                        đầu) <span class="text-rose-500">*</span></label>
                     <input type="date" id="cfg-start-date"
                         class="w-full px-3.5 py-2 text-sm font-medium border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
                 </div>
 
                 <!-- Tuần kết thúc -->
                 <div class="lg:col-span-3">
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tuần kết thúc <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Tuần kết thúc <span
+                            class="text-rose-500">*</span></label>
                     <input type="number" id="cfg-end-week" min="1" max="52" placeholder="VD: 18"
                         class="w-full px-3.5 py-2 text-sm font-medium border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
                 </div>
@@ -197,70 +221,15 @@
                 <!-- Ngày kết thúc (Tự động tính hoặc cho phép nhập) -->
                 <div class="lg:col-span-3">
                     <div class="flex items-center justify-between mb-1.5">
-                        <label class="block text-xs font-semibold text-slate-600 uppercase">Ngày kết thúc <span class="text-rose-500">*</span></label>
-                        <span id="cfg-total-weeks-badge" class="text-[11px] font-semibold bg-primary-100 text-primary-800 px-2 py-0.5 rounded-md">0 tuần</span>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase">Ngày kết thúc <span
+                                class="text-rose-500">*</span></label>
+                        <span id="cfg-total-weeks-badge"
+                            class="text-[11px] font-semibold bg-primary-100 text-primary-800 px-2 py-0.5 rounded-md">0
+                            tuần</span>
                     </div>
-                    <input type="date" id="cfg-end-date" title="Tự động tính theo tuần kết thúc hoặc có thể chỉnh sửa trực tiếp"
+                    <input type="date" id="cfg-end-date"
+                        title="Tự động tính theo tuần kết thúc hoặc có thể chỉnh sửa trực tiếp"
                         class="w-full px-3.5 py-2 text-sm font-semibold text-primary-700 bg-primary-50/40 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition">
-                </div>
-            </div>
-        </section>
-
-        <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 2 -->
-        <div id="validation-banner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
-            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <div class="flex-1 text-xs sm:text-sm text-amber-900">
-                <div class="font-bold">Vui lòng hoàn thiện thông tin bắt buộc trước khi thực hiện các bước tiếp theo:</div>
-                <ul id="validation-banner-list" class="list-disc list-inside mt-1 space-y-0.5 text-amber-800"></ul>
-            </div>
-        </div>
-
-        <!-- SECTION 2: THỜI KHÓA BIỂU CÓ HSKT -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-table-cells text-primary-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">2. Thời khóa biểu có HSKT <span class="text-rose-400">*</span></h2>
-                    <span id="tkb-weekly-count" class="text-xs bg-primary-600 text-white px-2.5 py-0.5 rounded-full font-medium">0 tiết/tuần</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button onclick="openImportTKBModal()" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
-                        <i class="fa-solid fa-file-import"></i>
-                        <span>Import TKB</span>
-                    </button>
-                    <button onclick="confirmClearTKB()" class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-trash-can"></i>
-                        <span>Xóa trắng TKB</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-5">
-                <p class="text-xs text-slate-500 mb-3 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-info text-primary-500"></i>
-                    Nhấn trực tiếp vào từng ô tiết học để nhập hoặc chỉnh sửa <strong>Tên lớp</strong> và <strong>Môn học có HSKT</strong>.
-                </p>
-
-                <div class="overflow-x-auto rounded-xl border border-slate-300">
-                    <table class="w-full border-collapse min-w-[780px] text-sm">
-                        <thead>
-                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-300">
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-20">Buổi</th>
-                                <th class="py-2.5 px-2 text-center font-bold border-r border-slate-300 w-14">Tiết</th>
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 2</th>
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 3</th>
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 4</th>
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 5</th>
-                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 6</th>
-                                <th class="py-2.5 px-3 text-center font-bold w-[14%]">Thứ 7</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tkb-table-body" class="divide-y divide-slate-200">
-                            <!-- Rendered by JavaScript -->
-                        </tbody>
-                    </table>
                 </div>
             </div>
         </section>
@@ -270,15 +239,21 @@
             <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-calendar-xmark text-rose-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">3. Lịch nghỉ (Nghỉ lễ, công tác, cá nhân...)</h2>
-                    <span id="leave-count-badge" class="text-xs bg-slate-700 text-slate-200 px-2.5 py-0.5 rounded-full font-medium">0 mục</span>
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">2. Lịch nghỉ (Nghỉ lễ, công
+                        tác, cá
+                        nhân...)</h2>
+                    <span id="leave-count-badge"
+                        class="text-xs bg-slate-700 text-slate-200 px-2.5 py-0.5 rounded-full font-medium">0 mục</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="autoPopulateHolidays(true)" class="px-3.5 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs" title="Tự động thêm các ngày nghỉ lễ, Tết theo quy định trong khoảng thời gian giảng dạy">
+                    <button onclick="autoPopulateHolidays(true)"
+                        class="px-3.5 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs"
+                        title="Tự động thêm các ngày nghỉ lễ, Tết theo quy định trong khoảng thời gian giảng dạy">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span>Nạp ngày nghỉ lễ quy định</span>
                     </button>
-                    <button onclick="openLeaveModal()" class="px-3.5 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
+                    <button onclick="openLeaveModal()"
+                        class="px-3.5 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
                         <i class="fa-solid fa-plus"></i>
                         <span>Thêm lịch nghỉ</span>
                     </button>
@@ -306,12 +281,89 @@
             </div>
         </section>
 
+
+
+        <!-- SECTION 3: THỜI KHÓA BIỂU CÓ HSKT -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-table-cells text-primary-400"></i>
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">3. Thời khóa biểu có HSKT
+                        <span class="text-rose-400">*</span>
+                    </h2>
+                    <span id="tkb-weekly-count"
+                        class="text-xs bg-primary-600 text-white px-2.5 py-0.5 rounded-full font-medium">0
+                        tiết/tuần</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openImportTKBModal()"
+                        class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Import TKB</span>
+                    </button>
+                    <button onclick="confirmClearTKB()"
+                        class="px-3 py-1.5 text-xs font-medium bg-slate-700 hover:bg-rose-600 text-slate-200 hover:text-white rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xóa trắng TKB</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5">
+                <p class="text-xs text-slate-500 mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-primary-500"></i>
+                    Nhấn trực tiếp vào từng ô tiết học để nhập hoặc chỉnh sửa <strong>Tên lớp</strong> và <strong>Môn
+                        học có HSKT</strong>.
+                </p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-300">
+                    <table class="w-full border-collapse min-w-[780px] text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-300">
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-20">Buổi</th>
+                                <th class="py-2.5 px-2 text-center font-bold border-r border-slate-300 w-14">Tiết</th>
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 2
+                                </th>
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 3
+                                </th>
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 4
+                                </th>
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 5
+                                </th>
+                                <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 6
+                                </th>
+                                <th class="py-2.5 px-3 text-center font-bold w-[14%]">Thứ 7</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tkb-table-body" class="divide-y divide-slate-200">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 2 -->
+        <div id="validation-banner"
+            class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
+            <div
+                class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="flex-1 text-xs sm:text-sm text-amber-900">
+                <div class="font-bold">Vui lòng hoàn thiện thông tin bắt buộc trước khi thực hiện các bước tiếp theo:
+                </div>
+                <ul id="validation-banner-list" class="list-disc list-inside mt-1 space-y-0.5 text-amber-800"></ul>
+            </div>
+        </div>
+
         <!-- SECTION 4: TÍNH TIẾT DẠY & THỐNG KÊ -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-calculator text-emerald-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">4. Kết quả tính tiết dạy HSKT</h2>
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">4. Kết quả tính tiết dạy HSKT
+                    </h2>
                 </div>
 
                 <!-- Summary Pills -->
@@ -322,7 +374,8 @@
                     <span class="bg-rose-950/80 text-rose-200 border border-rose-700/50 px-3 py-1 rounded-full">
                         Tiết trừ: <strong id="stat-total-deducted" class="text-rose-300">0</strong> tiết
                     </span>
-                    <span class="bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 px-3 py-1 rounded-full">
+                    <span
+                        class="bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 px-3 py-1 rounded-full">
                         Thực dạy: <strong id="stat-total-actual" class="text-emerald-300">0</strong> tiết
                     </span>
                 </div>
@@ -330,15 +383,18 @@
 
             <!-- Tabs Navigation -->
             <div class="border-b border-slate-200 bg-slate-50/70 px-5 pt-3 flex flex-wrap gap-2">
-                <button id="tab-btn-monthly" onclick="switchReportTab('monthly')" class="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-t border-x border-slate-200 bg-white text-primary-700 -mb-px transition flex items-center gap-2">
+                <button id="tab-btn-monthly" onclick="switchReportTab('monthly')"
+                    class="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-t-xl border-t border-x border-slate-200 bg-white text-primary-700 -mb-px transition flex items-center gap-2">
                     <i class="fa-regular fa-calendar-days"></i>
                     <span>Chi tiết từng tháng (Mẫu 1)</span>
                 </button>
-                <button id="tab-btn-summary" onclick="switchReportTab('summary')" class="px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-t border-x border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+                <button id="tab-btn-summary" onclick="switchReportTab('summary')"
+                    class="px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-t border-x border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
                     <i class="fa-solid fa-chart-pie"></i>
                     <span>Tổng hợp cả học kỳ / năm học</span>
                 </button>
-                <button id="tab-btn-deductions" onclick="switchReportTab('deductions')" class="px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-t border-x border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+                <button id="tab-btn-deductions" onclick="switchReportTab('deductions')"
+                    class="px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-t border-x border-transparent text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
                     <i class="fa-solid fa-list-check"></i>
                     <span>Chi tiết từng tiết bị trừ</span>
                 </button>
@@ -346,19 +402,25 @@
 
             <!-- TAB 1: CHI TIẾT TỪNG THÁNG (PREVIEW MẪU 1) -->
             <div id="tab-panel-monthly" class="p-5 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary-50/60 border border-primary-100 p-3.5 rounded-xl">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-primary-50/60 border border-primary-100 p-3.5 rounded-xl">
                     <div class="flex items-center gap-3">
-                        <label for="month-selector" class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">Chọn tháng thống kê:</label>
-                        <select id="month-selector" onchange="renderSelectedMonthTable()" class="px-3.5 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none min-w-[180px]">
+                        <label for="month-selector"
+                            class="text-xs sm:text-sm font-bold text-slate-700 whitespace-nowrap">Chọn tháng thống
+                            kê:</label>
+                        <select id="month-selector" onchange="renderSelectedMonthTable()"
+                            class="px-3.5 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none min-w-[180px]">
                             <!-- Options rendered dynamically -->
                         </select>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <button id="btn-export-month-inline" onclick="exportWordCurrentMonth()" class="px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                        <button id="btn-export-month-inline" onclick="exportWordCurrentMonth()"
+                            class="px-3.5 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-file-word"></i>
                             <span>Xuất Word tháng đang chọn</span>
                         </button>
-                        <button id="btn-export-all-inline" onclick="exportWordAllMonths()" class="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
+                        <button id="btn-export-all-inline" onclick="exportWordAllMonths()"
+                            class="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-file-lines"></i>
                             <span>Xuất Word tất cả các tháng</span>
                         </button>
@@ -367,9 +429,11 @@
 
                 <!-- Khung xem trước giống biểu mẫu Word Mẫu 1 -->
                 <div class="bg-white border border-slate-300 rounded-xl p-5 sm:p-8 shadow-inner overflow-x-auto">
-                    <div class="min-w-[650px] max-w-4xl mx-auto text-slate-900" style="font-family: 'Times New Roman', Times, serif;">
+                    <div class="min-w-[650px] max-w-4xl mx-auto text-slate-900"
+                        style="font-family: 'Times New Roman', Times, serif;">
                         <div class="flex justify-between items-start text-sm sm:text-base mb-3">
-                            <div>Đơn vị: <span id="preview-school-name" class="font-semibold">........................................</span></div>
+                            <div>Đơn vị: <span id="preview-school-name"
+                                    class="font-semibold">........................................</span></div>
                             <div class="font-bold">Mẫu 1</div>
                         </div>
 
@@ -380,7 +444,8 @@
                         </div>
 
                         <div class="text-sm sm:text-base space-y-1 mb-4">
-                            <div>Giáo viên giảng dạy: <span id="preview-teacher-name" class="font-semibold"></span></div>
+                            <div>Giáo viên giảng dạy: <span id="preview-teacher-name" class="font-semibold"></span>
+                            </div>
                             <div>Bộ môn: <span id="preview-department" class="font-semibold"></span></div>
                         </div>
 
@@ -402,7 +467,8 @@
                         <div class="grid grid-cols-2 mt-5 text-sm sm:text-base">
                             <div></div>
                             <div class="text-center">
-                                <div class="italic"><span id="preview-location">...............</span>, ngày ….. tháng …… năm ……</div>
+                                <div class="italic"><span id="preview-location">...............</span>, ngày ….. tháng
+                                    …… năm ……</div>
                                 <div class="font-bold mt-0.5">Người kê khai</div>
                                 <div class="h-24"></div>
                                 <div id="preview-sign-teacher" class="font-bold"></div>
@@ -421,7 +487,8 @@
             <div id="tab-panel-summary" class="p-5 hidden space-y-4">
                 <div class="flex items-center justify-between">
                     <p class="text-xs sm:text-sm text-slate-600">
-                        Bảng tổng hợp số tiết dạy dự kiến, số tiết nghỉ bị trừ và số tiết thực dạy từ <strong id="summary-range-label"></strong>.
+                        Bảng tổng hợp số tiết dạy dự kiến, số tiết nghỉ bị trừ và số tiết thực dạy từ <strong
+                            id="summary-range-label"></strong>.
                     </p>
                 </div>
 
@@ -432,9 +499,13 @@
                                 <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-14">STT</th>
                                 <th class="py-3 px-4 text-left font-bold border-r border-slate-300">Lớp có HSKT</th>
                                 <th class="py-3 px-4 text-left font-bold border-r border-slate-300">Môn dạy</th>
-                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-28">Tiết/Tuần</th>
-                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-32">Tổng tiết TKB</th>
-                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-28 text-rose-700">Tiết trừ</th>
+                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-28">Tiết/Tuần
+                                </th>
+                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-32">Tổng tiết TKB
+                                </th>
+                                <th
+                                    class="py-3 px-3 text-center font-bold border-r border-slate-300 w-28 text-rose-700">
+                                    Tiết trừ</th>
                                 <th class="py-3 px-3 text-center font-bold w-32 text-emerald-700">Thực dạy</th>
                             </tr>
                         </thead>
@@ -448,7 +519,8 @@
             <!-- TAB 3: CHI TIẾT TỪNG TIẾT BỊ TRỪ -->
             <div id="tab-panel-deductions" class="p-5 hidden space-y-4">
                 <p class="text-xs sm:text-sm text-slate-600">
-                    Danh sách chi tiết từng ngày nghỉ trùng với thời khóa biểu dạy lớp có HSKT đã được hệ thống tự động đối chiếu và khấu trừ.
+                    Danh sách chi tiết từng ngày nghỉ trùng với thời khóa biểu dạy lớp có HSKT đã được hệ thống tự động
+                    đối chiếu và khấu trừ.
                 </p>
 
                 <div class="overflow-x-auto rounded-xl border border-slate-300">
@@ -459,8 +531,10 @@
                                 <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-28">Ngày trừ</th>
                                 <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-24">Tháng</th>
                                 <th class="py-3 px-4 text-left font-bold border-r border-slate-300">Lớp (Môn học)</th>
-                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-32">Buổi / Tiết</th>
-                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-24">Số tiết trừ</th>
+                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-32">Buổi / Tiết
+                                </th>
+                                <th class="py-3 px-3 text-center font-bold border-r border-slate-300 w-24">Số tiết trừ
+                                </th>
                                 <th class="py-3 px-4 text-left font-bold">Lý do trừ</th>
                             </tr>
                         </thead>
@@ -476,7 +550,8 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <div>Phần mềm Quản lý & Thống kê Giờ dạy Học sinh Khuyết tật (Chuẩn Mẫu 1 - Times New Roman 13pt)</div>
             <div>Dữ liệu được lưu an toàn trực tiếp trên trình duyệt của bạn.</div>
         </div>
@@ -487,8 +562,10 @@
     <!-- ===================================================================== -->
 
     <!-- MODAL 1: CHỈNH SỬA Ô THỜI KHÓA BIỂU -->
-    <div id="tkb-cell-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden animate-fade-in">
+    <div id="tkb-cell-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+        <div
+            class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden animate-fade-in">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
                     <i class="fa-solid fa-pen-to-square text-primary-400"></i>
@@ -504,7 +581,8 @@
                 <input type="hidden" id="modal-tkb-period">
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Lớp có HSKT <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Lớp có HSKT <span
+                            class="text-rose-500">*</span></label>
                     <input type="text" id="modal-tkb-class" placeholder="Ví dụ: 1/1, 3/2, 6A1..."
                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none">
                     <!-- Quick suggestion chips -->
@@ -512,21 +590,26 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Môn dạy / Phân môn <span class="text-rose-500">*</span></label>
-                    <input type="text" id="modal-tkb-subject" placeholder="Ví dụ: Tăng cường Tin học, TH-CN (Tin học)..."
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Môn dạy / Phân môn <span
+                            class="text-rose-500">*</span></label>
+                    <input type="text" id="modal-tkb-subject"
+                        placeholder="Ví dụ: Tăng cường Tin học, TH-CN (Tin học)..."
                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none">
                     <div id="quick-subject-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
                 </div>
 
                 <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
-                    <button type="button" id="btn-delete-tkb-cell" onclick="deleteTKBCell()" class="px-3.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
+                    <button type="button" id="btn-delete-tkb-cell" onclick="deleteTKBCell()"
+                        class="px-3.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition">
                         <i class="fa-solid fa-trash-can mr-1"></i> Xóa tiết này
                     </button>
                     <div class="flex items-center gap-2 ml-auto">
-                        <button type="button" onclick="closeTKBModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                        <button type="button" onclick="closeTKBModal()"
+                            class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
                             Hủy
                         </button>
-                        <button type="button" onclick="saveTKBCell()" class="px-4 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-sm transition">
+                        <button type="button" onclick="saveTKBCell()"
+                            class="px-4 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-sm transition">
                             <i class="fa-solid fa-check mr-1"></i> Lưu tiết dạy
                         </button>
                     </div>
@@ -536,7 +619,8 @@
     </div>
 
     <!-- MODAL 2: IMPORT THỜI KHÓA BIỂU -->
-    <div id="import-tkb-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="import-tkb-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-2xl w-full shadow-xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
@@ -549,13 +633,19 @@
             </div>
             <div class="p-5 space-y-4">
                 <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1.5">
-                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Hướng dẫn định dạng dữ liệu Import:</div>
-                    <p>Bạn có thể chọn file <strong>Excel (.xlsx, .xls, .csv)</strong> hoặc dán trực tiếp danh sách theo cấu trúc mỗi dòng gồm 5 cột: <code class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-semibold">Buổi | Thứ | Tiết | Lớp | Môn học</code></p>
-                    <p class="text-slate-600">Ví dụ: <code class="bg-white px-1.5 py-0.5 rounded">Sáng | 2 | 1 | 1/1 | Tăng cường Tin học</code></p>
+                    <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-circle-info"></i> Hướng dẫn
+                        định dạng dữ liệu Import:</div>
+                    <p>Bạn có thể chọn file <strong>Excel (.xlsx, .xls, .csv)</strong> hoặc dán trực tiếp danh sách theo
+                        cấu trúc mỗi dòng gồm 5 cột: <code
+                            class="bg-white px-1.5 py-0.5 rounded border border-blue-200 font-semibold">Buổi | Thứ | Tiết | Lớp | Môn học</code>
+                    </p>
+                    <p class="text-slate-600">Ví dụ: <code
+                            class="bg-white px-1.5 py-0.5 rounded">Sáng | 2 | 1 | 1/1 | Tăng cường Tin học</code></p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <label class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl cursor-pointer transition flex items-center gap-2">
+                    <label
+                        class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl cursor-pointer transition flex items-center gap-2">
                         <i class="fa-solid fa-file-excel text-emerald-600 text-sm"></i>
                         <span>Chọn file Excel / CSV</span>
                         <input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleExcelTKBFile(event)">
@@ -563,19 +653,24 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dữ liệu TKB (Mỗi tiết 1 dòng, ngăn cách bởi dấu | hoặc Tab)</label>
-                    <textarea id="import-tkb-textarea" rows="7" placeholder="Sáng | 2 | 1 | 1/1 | Tăng cường Tin học&#10;Sáng | 3 | 2 | 3/2 | TH-CN (Tin học)"
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dữ liệu TKB (Mỗi tiết 1 dòng,
+                        ngăn cách bởi dấu | hoặc Tab)</label>
+                    <textarea id="import-tkb-textarea" rows="7"
+                        placeholder="Sáng | 2 | 1 | 1/1 | Tăng cường Tin học&#10;Sáng | 3 | 2 | 3/2 | TH-CN (Tin học)"
                         class="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-between pt-2 border-t border-slate-100">
                     <label class="inline-flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                        <input type="checkbox" id="import-tkb-replace" checked class="rounded text-primary-600 focus:ring-primary-500">
+                        <input type="checkbox" id="import-tkb-replace" checked
+                            class="rounded text-primary-600 focus:ring-primary-500">
                         <span>Ghi đè toàn bộ TKB hiện tại</span>
                     </label>
                     <div class="flex items-center gap-2">
-                        <button onclick="closeImportTKBModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Đóng</button>
-                        <button onclick="processImportTKBText()" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition">
+                        <button onclick="closeImportTKBModal()"
+                            class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Đóng</button>
+                        <button onclick="processImportTKBText()"
+                            class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition">
                             <i class="fa-solid fa-check mr-1"></i> Áp dụng vào TKB
                         </button>
                     </div>
@@ -585,7 +680,8 @@
     </div>
 
     <!-- MODAL 3: THÊM / SỬA LỊCH NGHỈ -->
-    <div id="leave-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="leave-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
@@ -600,7 +696,8 @@
                 <input type="hidden" id="modal-leave-id">
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Ngày nghỉ <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Ngày nghỉ <span
+                            class="text-rose-500">*</span></label>
                     <input type="date" id="modal-leave-date"
                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none">
                 </div>
@@ -630,19 +727,31 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Lý do nghỉ <span class="text-rose-500">*</span></label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Lý do nghỉ <span
+                            class="text-rose-500">*</span></label>
                     <input type="text" id="modal-leave-reason" placeholder="VD: Ngày Văn hóa VN, Dẫn học sinh đi thi..."
                         class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none">
                     <div class="flex flex-wrap gap-1.5 mt-2">
-                        <button type="button" onclick="document.getElementById('modal-leave-reason').value='Nghỉ lễ theo quy định'" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Nghỉ lễ</button>
-                        <button type="button" onclick="document.getElementById('modal-leave-reason').value='Đi công tác / Tập huấn'" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Đi công tác</button>
-                        <button type="button" onclick="document.getElementById('modal-leave-reason').value='Nghỉ phép cá nhân'" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Nghỉ cá nhân</button>
+                        <button type="button"
+                            onclick="document.getElementById('modal-leave-reason').value='Nghỉ lễ theo quy định'"
+                            class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Nghỉ
+                            lễ</button>
+                        <button type="button"
+                            onclick="document.getElementById('modal-leave-reason').value='Đi công tác / Tập huấn'"
+                            class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Đi
+                            công tác</button>
+                        <button type="button"
+                            onclick="document.getElementById('modal-leave-reason').value='Nghỉ phép cá nhân'"
+                            class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">Nghỉ
+                            cá nhân</button>
                     </div>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-                    <button type="button" onclick="closeLeaveModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
-                    <button type="button" onclick="saveLeaveEntry()" class="px-4 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-sm transition">
+                    <button type="button" onclick="closeLeaveModal()"
+                        class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
+                    <button type="button" onclick="saveLeaveEntry()"
+                        class="px-4 py-2 text-xs font-semibold text-white bg-primary-600 hover:bg-primary-700 rounded-xl shadow-sm transition">
                         <i class="fa-solid fa-check mr-1"></i> Lưu lịch nghỉ
                     </button>
                 </div>
@@ -651,7 +760,8 @@
     </div>
 
     <!-- MODAL 4: TÙY CHỌN XUẤT WORD -->
-    <div id="export-word-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div id="export-word-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
@@ -664,11 +774,14 @@
             </div>
             <div class="p-5 space-y-3">
                 <p class="text-xs text-slate-600 leading-relaxed">
-                    File Word (<code>.doc</code>) được định dạng chuẩn <strong>Mẫu 1</strong> (Khổ A4, lề 2cm, font <strong>Times New Roman cỡ 13pt</strong>, bảng số liệu kiểu Grid và phần ký xác nhận không viền).
+                    File Word (<code>.doc</code>) được định dạng chuẩn <strong>Mẫu 1</strong> (Khổ A4, lề 2cm, font
+                    <strong>Times New Roman cỡ 13pt</strong>, bảng số liệu kiểu Grid và phần ký xác nhận không viền).
                 </p>
 
-                <button onclick="exportWordCurrentMonth(); closeExportWordModal();" class="w-full p-3.5 text-left border border-slate-200 hover:border-primary-500 hover:bg-primary-50/50 rounded-xl transition flex items-center gap-3.5 group">
-                    <div class="w-10 h-10 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 group-hover:bg-primary-600 group-hover:text-white transition">
+                <button onclick="exportWordCurrentMonth(); closeExportWordModal();"
+                    class="w-full p-3.5 text-left border border-slate-200 hover:border-primary-500 hover:bg-primary-50/50 rounded-xl transition flex items-center gap-3.5 group">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 group-hover:bg-primary-600 group-hover:text-white transition">
                         <i class="fa-regular fa-file-lines text-lg"></i>
                     </div>
                     <div>
@@ -677,13 +790,16 @@
                     </div>
                 </button>
 
-                <button onclick="exportWordAllMonths(); closeExportWordModal();" class="w-full p-3.5 text-left border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 rounded-xl transition flex items-center gap-3.5 group">
-                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
+                <button onclick="exportWordAllMonths(); closeExportWordModal();"
+                    class="w-full p-3.5 text-left border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 rounded-xl transition flex items-center gap-3.5 group">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
                         <i class="fa-solid fa-layer-group text-lg"></i>
                     </div>
                     <div>
                         <div class="text-sm font-bold text-slate-800">2. Xuất Mẫu 1 tất cả các tháng</div>
-                        <div class="text-xs text-slate-500">Mỗi tháng xuất thành một trang Mẫu 1 riêng biệt trong 1 file Word</div>
+                        <div class="text-xs text-slate-500">Mỗi tháng xuất thành một trang Mẫu 1 riêng biệt trong 1 file
+                            Word</div>
                     </div>
                 </button>
             </div>
@@ -691,10 +807,12 @@
     </div>
 
     <!-- MODAL 5: XÁC NHẬN HÀNH ĐỘNG (THAY THẾ CONFIRM()) -->
-    <div id="confirm-dialog-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div id="confirm-dialog-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 p-5 space-y-4">
             <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <div
+                    class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-triangle-exclamation text-lg"></i>
                 </div>
                 <div>
@@ -703,8 +821,11 @@
                 </div>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2">
-                <button id="confirm-dialog-cancel" class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
-                <button id="confirm-dialog-ok" class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">Đồng ý</button>
+                <button id="confirm-dialog-cancel"
+                    class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
+                <button id="confirm-dialog-ok"
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">Đồng
+                    ý</button>
             </div>
         </div>
     </div>
@@ -2103,4 +2224,5 @@
         }
     </script>
 </body>
+
 </html>
