@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Quản lý & Tổng hợp Tiết dạy HSKT</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="bg-indigo-900 text-white sticky top-0 z-30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-700 border border-indigo-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-users-gear text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-bold leading-tight uppercase tracking-wide">
+                            Trang Quản Trị (Admin) - Thống Kê Tiết Dạy HSKT
+                        </h1>
+                        <p class="text-xs text-indigo-200 flex items-center gap-1.5 mt-0.5">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Quản lý nhiều giáo viên từ tệp JSON • Tổng hợp toàn trường & Xuất Word
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Toolbar -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="index.html"
+                        class="px-3 py-2 text-xs font-semibold text-indigo-100 bg-indigo-800 hover:bg-indigo-700 border border-indigo-600 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Trang Giáo viên</span>
+                    </a>
+                    <label class="px-3.5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg cursor-pointer transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-import"></i>
+                        <span>Import JSON giáo viên</span>
+                        <input type="file" id="admin-json-import-input" accept=".json" multiple class="hidden" onchange="adminImportTeacherJSONs(event)">
+                    </label>
+                    <button onclick="adminExportSummaryWord()"
+                        class="px-3.5 py-2 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-file-word"></i>
+                        <span>Xuất Word tổng hợp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Teacher Selector Menu & Stats -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
+                        Chọn giáo viên xem:
+                    </span>
+                    <select id="admin-teacher-selector" onchange="adminSelectTeacher(this.value)"
+                        class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none min-w-[260px]">
+                        <option value="ALL">📊 Tổng hợp toàn bộ giáo viên</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="adminExportBackupAllJSON()"
+                        class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-slate-500"></i>
+                        <span>Sao lưu DS JSON</span>
+                    </button>
+                    <button onclick="adminClearAllTeachers()"
+                        class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Xóa hết danh sách</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="p-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <div class="text-xs font-semibold text-slate-500 uppercase">Tổng số giáo viên</div>
+                    <div id="admin-stat-teachers" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                    <div class="text-xs font-semibold text-blue-700 uppercase">Tổng tiết dự kiến (TKB)</div>
+                    <div id="admin-stat-planned" class="text-2xl font-bold text-blue-900 mt-1">0</div>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                    <div class="text-xs font-semibold text-rose-700 uppercase">Tổng tiết nghỉ bị trừ</div>
+                    <div id="admin-stat-deducted" class="text-2xl font-bold text-rose-800 mt-1">0</div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                    <div class="text-xs font-semibold text-emerald-700 uppercase">Tổng tiết thực dạy</div>
+                    <div id="admin-stat-actual" class="text-2xl font-bold text-emerald-800 mt-1">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALL TEACHERS SUMMARY TABLE -->
+        <section id="admin-all-table-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+                <h2 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-table-list text-emerald-400"></i>
+                    <span>Bảng tổng hợp tiết dạy toàn bộ giáo viên</span>
+                </h2>
+            </div>
+            <div class="p-4 sm:p-5">
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full border-collapse min-w-[780px] text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                <th class="py-3 px-3 text-center font-bold w-12">STT</th>
+                                <th class="py-3 px-4 text-left font-bold">Giáo viên</th>
+                                <th class="py-3 px-4 text-left font-bold">Bộ môn / Đơn vị</th>
+                                <th class="py-3 px-3 text-center font-bold w-32">Thời gian</th>
+                                <th class="py-3 px-3 text-center font-bold w-24">Dự kiến</th>
+                                <th class="py-3 px-3 text-center font-bold w-24 text-rose-700">Tiết trừ</th>
+                                <th class="py-3 px-3 text-center font-bold w-24 text-emerald-700">Thực dạy</th>
+                                <th class="py-3 px-3 text-center font-bold w-40">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-summary-tbody" class="divide-y divide-slate-200">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SINGLE TEACHER DETAIL CARD -->
+        <section id="admin-single-detail-card" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="admin-single-title" class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie text-primary-400"></i>
+                        <span>Chi tiết giáo viên</span>
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="adminExportSingleTeacherWord()"
+                            class="px-3 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-word"></i>
+                            <span>Xuất Word Mẫu 1 (Tất cả tháng)</span>
+                        </button>
+                        <button onclick="adminSelectTeacher('ALL')"
+                            class="px-3 py-1.5 text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-list"></i>
+                            <span>Về bảng tổng hợp</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="p-5 space-y-5">
+                    <div id="admin-single-meta" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+
+                    <!-- Lớp / Môn Summary -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-slate-600 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-layer-group text-primary-600"></i>
+                            Tổng hợp theo Lớp & Môn học có HSKT
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full border-collapse min-w-[680px] text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                        <th class="py-2.5 px-3 text-center font-bold w-12">STT</th>
+                                        <th class="py-2.5 px-4 text-left font-bold">Lớp có HSKT</th>
+                                        <th class="py-2.5 px-4 text-left font-bold">Môn dạy</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-24">TB/Tuần</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-24">Dự kiến</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-24 text-rose-700">Tiết trừ</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-24 text-emerald-700">Thực dạy</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-single-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Leaves list -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-slate-600 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-xmark text-rose-500"></i>
+                            Danh sách lịch nghỉ đã khai báo
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full border-collapse min-w-[620px] text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                        <th class="py-2.5 px-3 text-center font-bold w-12">STT</th>
+                                        <th class="py-2.5 px-4 text-left font-bold w-32">Ngày nghỉ</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-36">Buổi / Tiết</th>
+                                        <th class="py-2.5 px-4 text-left font-bold">Lý do nghỉ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-single-leaves-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>Trang Quản trị (Admin) - Quản lý & Tổng hợp Tiết dạy HSKT</div>
+            <div>Dữ liệu được lưu cục bộ trên trình duyệt (LocalStorage)</div>
+        </div>
+    </footer>
+
+    <!-- Confirm Dialog Modal -->
+    <div id="confirm-dialog-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 p-5 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <div>
+                    <h4 id="confirm-dialog-title" class="text-sm font-bold text-slate-900">Xác nhận</h4>
+                    <p id="confirm-dialog-msg" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="confirm-dialog-cancel"
+                    class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
+                <button id="confirm-dialog-ok"
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_STORAGE_KEY = 'hskt_admin_teachers_v1';
+        const SESSIONS = ['Sáng', 'Chiều'];
+        const PERIODS = [1, 2, 3, 4, 5];
+
+        let adminTeachers = [];
+        let adminSelectedId = 'ALL';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAdminTeachers();
+            renderAdminDashboard();
+        });
+
+        // --- STORAGE ---
+        function loadAdminTeachers() {
+            try {
+                const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+                adminTeachers = raw ? JSON.parse(raw) : [];
+                if (!Array.isArray(adminTeachers)) adminTeachers = [];
+            } catch (e) {
+                adminTeachers = [];
+            }
+        }
+
+        function saveAdminTeachers() {
+            try {
+                localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminTeachers));
+            } catch (e) {
+                showToast('Không thể lưu dữ liệu vào LocalStorage!', 'error');
+            }
+        }
+
+        // --- DATE HELPERS ---
+        function parseLocalDate(dateStr) {
+            if (!dateStr) return null;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            if (!y || !m || !d) return null;
+            return new Date(y, m - 1, d);
+        }
+
+        function formatDateVN(dateObj) {
+            if (!dateObj || isNaN(dateObj.getTime())) return '--/--/----';
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const y = dateObj.getFullYear();
+            return `${d}/${m}/${y}`;
+        }
+
+        function formatDateISO(dateObj) {
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const y = dateObj.getFullYear();
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatVNShortDate(vnDate) {
+            const parts = vnDate.split('/');
+            if (parts.length !== 3) return vnDate;
+            return `${parseInt(parts[0], 10)}/${parseInt(parts[1], 10)}/${parts[2]}`;
+        }
+
+        // --- DATA NORMALIZATION & STATS ENGINE ---
+        function normalizeTeacherPayload(parsed, fileName = '') {
+            let weeklyTkb = parsed.weeklyTkb || {};
+            if (Object.keys(weeklyTkb).length === 0 && parsed.tkb) {
+                const startW = parseInt(parsed.config?.startWeek, 10) || 1;
+                const endW = parseInt(parsed.config?.endWeek, 10) || startW;
+                for (let w = startW; w <= endW; w++) {
+                    weeklyTkb[w] = JSON.parse(JSON.stringify(parsed.tkb));
+                }
+            }
+            const cfg = {
+                schoolName: '',
+                location: '',
+                teacherName: '',
+                department: '',
+                startWeek: '',
+                startDate: '',
+                endWeek: '',
+                endDate: '',
+                ...(parsed.config || {})
+            };
+            return {
+                id: 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                fileName,
+                importedAt: new Date().toISOString(),
+                data: {
+                    config: cfg,
+                    weeklyTkb,
+                    leaves: Array.isArray(parsed.leaves) ? parsed.leaves : []
+                }
+            };
+        }
+
+        function getEndDateObj(cfg) {
+            if (cfg.endDate) {
+                const parsed = parseLocalDate(cfg.endDate);
+                if (parsed) return parsed;
+            }
+            const start = parseLocalDate(cfg.startDate);
+            const startW = parseInt(cfg.startWeek, 10);
+            const endW = parseInt(cfg.endWeek, 10);
+            if (!start || !startW || !endW || endW < startW) return null;
+            const totalWeeks = endW - startW + 1;
+            const end = new Date(start);
+            end.setDate(start.getDate() + (totalWeeks * 7) - 1);
+            return end;
+        }
+
+        function computeStatsForState(stateObj) {
+            const cfg = stateObj.config || {};
+            const start = parseLocalDate(cfg.startDate);
+            const end = getEndDateObj(cfg);
+            const startW = parseInt(cfg.startWeek, 10) || 1;
+            const endW = parseInt(cfg.endWeek, 10) || startW;
+            const totalWeeksCount = Math.max(1, endW - startW + 1);
+
+            const groupMap = new Map();
+            const monthlyMap = {};
+            let totalPlanned = 0;
+            let totalDeducted = 0;
+            let totalActual = 0;
+
+            const leavesByDate = {};
+            (stateObj.leaves || []).forEach(lv => {
+                if (!leavesByDate[lv.date]) leavesByDate[lv.date] = [];
+                leavesByDate[lv.date].push(lv);
+            });
+
+            if (start && end && end >= start) {
+                const cursor = new Date(start);
+                while (cursor <= end) {
+                    const jsDay = cursor.getDay();
+                    if (jsDay >= 1 && jsDay <= 6) {
+                        const tkbDayId = jsDay + 1;
+                        const diffDays = Math.floor((cursor - start) / (1000 * 60 * 60 * 24));
+                        const weekNum = startW + Math.floor(diffDays / 7);
+                        const weekTKB = (stateObj.weeklyTkb && stateObj.weeklyTkb[weekNum]) || {};
+
+                        const isoDate = formatDateISO(cursor);
+                        const vnDate = formatDateVN(cursor);
+                        const yearNum = cursor.getFullYear();
+                        const monthNum = cursor.getMonth() + 1;
+                        const monthKey = `${yearNum}-${String(monthNum).padStart(2, '0')}`;
+
+                        if (!monthlyMap[monthKey]) {
+                            monthlyMap[monthKey] = {
+                                monthKey,
+                                yearNum,
+                                monthNum,
+                                label: `Tháng ${monthNum}/${yearNum}`,
+                                groups: new Map()
+                            };
+                        }
+
+                        const dayLeaves = leavesByDate[isoDate] || [];
+
+                        SESSIONS.forEach(session => {
+                            PERIODS.forEach(period => {
+                                const cell = weekTKB[`${session}_${tkbDayId}_${period}`];
+                                if (!cell || !cell.className || !cell.subject) return;
+
+                                const gKey = `${cell.className}|||${cell.subject}`;
+                                if (!groupMap.has(gKey)) {
+                                    groupMap.set(gKey, {
+                                        key: gKey,
+                                        className: cell.className,
+                                        subject: cell.subject,
+                                        plannedTotal: 0,
+                                        deductedTotal: 0,
+                                        actualTotal: 0
+                                    });
+                                }
+                                if (!monthlyMap[monthKey].groups.has(gKey)) {
+                                    monthlyMap[monthKey].groups.set(gKey, {
+                                        key: gKey,
+                                        className: cell.className,
+                                        subject: cell.subject,
+                                        planned: 0,
+                                        deducted: 0,
+                                        actual: 0,
+                                        notesMap: new Map()
+                                    });
+                                }
+
+                                const og = groupMap.get(gKey);
+                                const mg = monthlyMap[monthKey].groups.get(gKey);
+                                og.plannedTotal++;
+                                mg.planned++;
+                                totalPlanned++;
+
+                                const matchedLeave = dayLeaves.find(lv => {
+                                    const matchSession = (lv.session === 'ALL') || (lv.session === session);
+                                    const matchPeriod = (lv.period === 'ALL') || (String(lv.period) === String(period));
+                                    return matchSession && matchPeriod;
+                                });
+
+                                if (matchedLeave) {
+                                    og.deductedTotal++;
+                                    mg.deducted++;
+                                    totalDeducted++;
+                                    const noteKey = `${vnDate}|||${matchedLeave.reason}`;
+                                    if (!mg.notesMap.has(noteKey)) {
+                                        mg.notesMap.set(noteKey, { vnDate, reason: matchedLeave.reason, count: 0 });
+                                    }
+                                    mg.notesMap.get(noteKey).count++;
+                                } else {
+                                    og.actualTotal++;
+                                    mg.actual++;
+                                    totalActual++;
+                                }
+                            });
+                        });
+                    }
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+            }
+
+            const groups = Array.from(groupMap.values()).map(g => ({
+                ...g,
+                weeklyAvg: (g.plannedTotal / totalWeeksCount).toFixed(1).replace(/\.0$/, '')
+            }));
+
+            return { groups, monthlyMap, totalPlanned, totalDeducted, totalActual };
+        }
+
+        // --- IMPORT / DELETE / SELECT ---
+        function adminImportTeacherJSONs(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            let processed = 0;
+            let successCount = 0;
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const parsed = JSON.parse(e.target.result);
+                        if (!parsed || !parsed.config) throw new Error('Invalid');
+                        const teacherRecord = normalizeTeacherPayload(parsed, file.name);
+                        const tName = (teacherRecord.data.config.teacherName || '').trim().toLowerCase();
+                        const existingIdx = tName
+                            ? adminTeachers.findIndex(t => (t.data.config.teacherName || '').trim().toLowerCase() === tName)
+                            : -1;
+                        if (existingIdx !== -1) {
+                            teacherRecord.id = adminTeachers[existingIdx].id;
+                            adminTeachers[existingIdx] = teacherRecord;
+                        } else {
+                            adminTeachers.push(teacherRecord);
+                        }
+                        successCount++;
+                    } catch (err) {
+                        showToast(`Lỗi đọc file "${file.name}": không đúng định dạng JSON!`, 'error');
+                    } finally {
+                        processed++;
+                        if (processed === files.length) {
+                            saveAdminTeachers();
+                            renderAdminDashboard();
+                            if (successCount > 0) {
+                                showToast(`Đã import thành công ${successCount} tệp dữ liệu giáo viên!`, 'success');
+                            }
+                        }
+                    }
+                };
+                reader.readAsText(file);
+            });
+            event.target.value = '';
+        }
+
+        function adminSelectTeacher(teacherId) {
+            adminSelectedId = teacherId || 'ALL';
+            renderAdminDashboard();
+        }
+
+        function adminDeleteTeacher(teacherId) {
+            const target = adminTeachers.find(t => t.id === teacherId);
+            if (!target) return;
+            openConfirmDialog(
+                'Xóa giáo viên',
+                `Bạn có chắc chắn muốn xóa dữ liệu của giáo viên "${target.data.config.teacherName || 'Chưa rõ tên'}" khỏi bảng tổng hợp?`,
+                () => {
+                    adminTeachers = adminTeachers.filter(t => t.id !== teacherId);
+                    if (adminSelectedId === teacherId) adminSelectedId = 'ALL';
+                    saveAdminTeachers();
+                    renderAdminDashboard();
+                    showToast('Đã xóa giáo viên khỏi danh sách', 'info');
+                }
+            );
+        }
+
+        function adminClearAllTeachers() {
+            if (adminTeachers.length === 0) return;
+            openConfirmDialog(
+                'Xóa toàn bộ danh sách',
+                'Thao tác này sẽ xóa toàn bộ giáo viên đã import. Bạn có chắc chắn muốn tiếp tục?',
+                () => {
+                    adminTeachers = [];
+                    adminSelectedId = 'ALL';
+                    saveAdminTeachers();
+                    renderAdminDashboard();
+                    showToast('Đã xóa sạch danh sách giáo viên', 'info');
+                }
+            );
+        }
+
+        function adminExportBackupAllJSON() {
+            if (adminTeachers.length === 0) {
+                showToast('Chưa có dữ liệu để sao lưu!', 'warning');
+                return;
+            }
+            const blob = new Blob([JSON.stringify(adminTeachers, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Danh_Sach_GV_HSKT_${formatDateISO(new Date())}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống file sao lưu toàn bộ danh sách GV!', 'success');
+        }
+
+        // --- RENDERING ---
+        function renderAdminDashboard() {
+            const selector = document.getElementById('admin-teacher-selector');
+            if (selector) {
+                const currentVal = adminSelectedId;
+                selector.innerHTML = `<option value="ALL">📊 Tổng hợp toàn bộ giáo viên (${adminTeachers.length} GV)</option>` +
+                    adminTeachers.map(t => {
+                        const name = t.data.config.teacherName || '(Chưa đặt tên)';
+                        const dept = t.data.config.department ? ` - ${t.data.config.department}` : '';
+                        return `<option value="${t.id}">${escapeHTML(name + dept)}</option>`;
+                    }).join('');
+                selector.value = adminTeachers.some(t => t.id === currentVal) ? currentVal : 'ALL';
+                adminSelectedId = selector.value;
+            }
+
+            let sumPlanned = 0, sumDeducted = 0, sumActual = 0;
+            const enriched = adminTeachers.map(t => {
+                const stats = computeStatsForState(t.data);
+                sumPlanned += stats.totalPlanned;
+                sumDeducted += stats.totalDeducted;
+                sumActual += stats.totalActual;
+                return { rec: t, stats };
+            });
+
+            document.getElementById('admin-stat-teachers').textContent = adminTeachers.length;
+            document.getElementById('admin-stat-planned').textContent = sumPlanned;
+            document.getElementById('admin-stat-deducted').textContent = sumDeducted;
+            document.getElementById('admin-stat-actual').textContent = sumActual;
+
+            const allCard = document.getElementById('admin-all-table-card');
+            const singleCard = document.getElementById('admin-single-detail-card');
+
+            if (adminSelectedId === 'ALL') {
+                allCard.classList.remove('hidden');
+                singleCard.classList.add('hidden');
+                const tbody = document.getElementById('admin-summary-tbody');
+                if (enriched.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="py-12 text-center text-slate-400">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
+                        Chưa có dữ liệu giáo viên nào. Hãy nhấn <strong>Import JSON giáo viên</strong> ở góc trên bên phải.
+                    </td></tr>`;
+                } else {
+                    tbody.innerHTML = enriched.map(({ rec, stats }, idx) => {
+                        const c = rec.data.config;
+                        const rangeText = (c.startWeek && c.endWeek) ? `Tuần ${c.startWeek} - ${c.endWeek}` : 'Chưa rõ';
+                        return `
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="py-3 px-3 text-center text-slate-500 font-medium">${idx + 1}</td>
+                                <td class="py-3 px-4 font-bold text-slate-800">${escapeHTML(c.teacherName || '(Chưa đặt tên)')}</td>
+                                <td class="py-3 px-4 text-slate-600">
+                                    <div class="font-medium text-slate-800">${escapeHTML(c.department || '-')}</div>
+                                    <div class="text-xs text-slate-500">${escapeHTML(c.schoolName || '')}</div>
+                                </td>
+                                <td class="py-3 px-3 text-center text-xs font-medium text-slate-700">${escapeHTML(rangeText)}</td>
+                                <td class="py-3 px-3 text-center font-semibold text-blue-700">${stats.totalPlanned}</td>
+                                <td class="py-3 px-3 text-center font-semibold text-rose-600">${stats.totalDeducted > 0 ? '-' + stats.totalDeducted : '0'}</td>
+                                <td class="py-3 px-3 text-center font-bold text-emerald-700">${stats.totalActual}</td>
+                                <td class="py-3 px-3 text-center">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <button onclick="adminSelectTeacher('${rec.id}')" class="px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg transition">Xem</button>
+                                        <button onclick="adminDeleteTeacher('${rec.id}')" title="Xóa" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition"><i class="fa-solid fa-trash-can"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('') + `
+                        <tr class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                            <td colspan="4" class="py-3 px-4 text-center uppercase">TỔNG CỘNG (${enriched.length} GIÁO VIÊN)</td>
+                            <td class="py-3 px-3 text-center text-blue-800">${sumPlanned}</td>
+                            <td class="py-3 px-3 text-center text-rose-700">${sumDeducted}</td>
+                            <td class="py-3 px-3 text-center text-emerald-800">${sumActual}</td>
+                            <td></td>
+                        </tr>
+                    `;
+                }
+            } else {
+                const found = enriched.find(item => item.rec.id === adminSelectedId);
+                if (!found) {
+                    adminSelectedId = 'ALL';
+                    renderAdminDashboard();
+                    return;
+                }
+                allCard.classList.add('hidden');
+                singleCard.classList.remove('hidden');
+
+                const c = found.rec.data.config;
+                const s = found.stats;
+                document.getElementById('admin-single-title').innerHTML = `<i class="fa-solid fa-user-tie text-primary-400"></i><span>Chi tiết GV: ${escapeHTML(c.teacherName || '(Chưa đặt tên)')}</span>`;
+                document.getElementById('admin-single-meta').innerHTML = `
+                    <div><span class="text-slate-500">Đơn vị:</span> <strong class="text-slate-800 block mt-0.5">${escapeHTML(c.schoolName || '-')}</strong></div>
+                    <div><span class="text-slate-500">Bộ môn:</span> <strong class="text-slate-800 block mt-0.5">${escapeHTML(c.department || '-')}</strong></div>
+                    <div><span class="text-slate-500">Thời gian:</span> <strong class="text-slate-800 block mt-0.5">Tuần ${c.startWeek || '...'} → ${c.endWeek || '...'}</strong></div>
+                    <div><span class="text-slate-500">Thực dạy / Dự kiến:</span> <strong class="text-emerald-700 block mt-0.5">${s.totalActual} / ${s.totalPlanned} tiết (Trừ: ${s.totalDeducted})</strong></div>
+                `;
+
+                const singleTbody = document.getElementById('admin-single-tbody');
+                if (s.groups.length === 0) {
+                    singleTbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">Giáo viên này chưa có tiết dạy HSKT nào.</td></tr>`;
+                } else {
+                    singleTbody.innerHTML = s.groups.map((g, idx) => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 text-center">${idx + 1}</td>
+                            <td class="py-2.5 px-4 font-semibold text-slate-800">${escapeHTML(g.className)}</td>
+                            <td class="py-2.5 px-4 text-slate-700">${escapeHTML(g.subject)}</td>
+                            <td class="py-2.5 px-3 text-center">${g.weeklyAvg}</td>
+                            <td class="py-2.5 px-3 text-center font-medium">${g.plannedTotal}</td>
+                            <td class="py-2.5 px-3 text-center font-semibold text-rose-600">${g.deductedTotal > 0 ? '-' + g.deductedTotal : '0'}</td>
+                            <td class="py-2.5 px-3 text-center font-bold text-emerald-700">${g.actualTotal}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                const leavesTbody = document.getElementById('admin-single-leaves-tbody');
+                const sortedLeaves = [...(found.rec.data.leaves || [])].sort((a, b) => a.date.localeCompare(b.date));
+                if (sortedLeaves.length === 0) {
+                    leavesTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">Không có ngày nghỉ nào được khai báo.</td></tr>`;
+                } else {
+                    leavesTbody.innerHTML = sortedLeaves.map((lv, idx) => {
+                        const d = parseLocalDate(lv.date);
+                        const sLabel = lv.session === 'ALL' ? 'Cả ngày' : `Buổi ${lv.session}`;
+                        const pLabel = lv.period === 'ALL' ? 'Tất cả tiết' : `Tiết ${lv.period}`;
+                        return `
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 text-center">${idx + 1}</td>
+                                <td class="py-2.5 px-4 font-semibold text-slate-800">${formatDateVN(d)}</td>
+                                <td class="py-2.5 px-3 text-center text-xs"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md">${sLabel}${lv.session !== 'ALL' ? ' - ' + pLabel : ''}</span></td>
+                                <td class="py-2.5 px-4 text-slate-700">${escapeHTML(lv.reason)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        // --- EXPORT WORD ---
+        function wrapWordA4Document(title, innerBodyHTML) {
+            return `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>${escapeHTML(title)}</title>
+                    <style>
+                        @page WordSection1 { size: A4 portrait; margin: 2cm 2cm 2cm 2cm; }
+                        div.WordSection1 { page: WordSection1; }
+                        body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.3; color: #000; }
+                        table.grid-table { border-collapse: collapse; border: 1px solid #000; font-family: "Times New Roman", Times, serif; font-size: 13pt; width: 100%; }
+                        th.grid-th, td.grid-td { border: 1px solid #000; padding: 5pt 6pt; vertical-align: middle; }
+                        th.grid-th { font-weight: bold; }
+                        table.no-border-table, table.no-border-table td { border: none !important; border-collapse: collapse; padding: 2pt 4pt; }
+                    </style>
+                </head>
+                <body><div class="WordSection1">${innerBodyHTML}</div></body>
+                </html>
+            `;
+        }
+
+        function downloadWordBlob(htmlContent, filename) {
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function adminExportSummaryWord() {
+            if (adminTeachers.length === 0) {
+                showToast('Chưa có dữ liệu giáo viên nào để xuất Word tổng hợp!', 'warning');
+                return;
+            }
+            let sumPlanned = 0, sumDeducted = 0, sumActual = 0;
+            const rowsHTML = adminTeachers.map((rec, idx) => {
+                const stats = computeStatsForState(rec.data);
+                sumPlanned += stats.totalPlanned;
+                sumDeducted += stats.totalDeducted;
+                sumActual += stats.totalActual;
+                const c = rec.data.config;
+                const rangeText = (c.startWeek && c.endWeek) ? `Tuần ${c.startWeek} - ${c.endWeek}` : '';
+                return `
+                    <tr>
+                        <td class="grid-td" style="text-align:center;">${idx + 1}</td>
+                        <td class="grid-td" style="text-align:left; font-weight:bold;">${escapeHTML(c.teacherName || '')}</td>
+                        <td class="grid-td" style="text-align:left;">${escapeHTML(c.department || '')}</td>
+                        <td class="grid-td" style="text-align:center;">${escapeHTML(rangeText)}</td>
+                        <td class="grid-td" style="text-align:center;">${stats.totalPlanned}</td>
+                        <td class="grid-td" style="text-align:center;">${stats.totalDeducted}</td>
+                        <td class="grid-td" style="text-align:center; font-weight:bold;">${stats.totalActual}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const bodyHTML = `
+                <div style="text-align:center; font-weight:bold; text-transform:uppercase; margin: 10pt 0 14pt 0;">
+                    <div>BẢNG TỔNG HỢP SỐ TIẾT DẠY LỚP CÓ HỌC SINH KHUYẾT TẬT</div>
+                    <div>TOÀN BỘ GIÁO VIÊN (${adminTeachers.length} GIÁO VIÊN)</div>
+                </div>
+                <table class="grid-table">
+                    <thead>
+                        <tr>
+                            <th class="grid-th" style="width:7%; text-align:center;">STT</th>
+                            <th class="grid-th" style="width:27%; text-align:center;">Họ và tên Giáo viên</th>
+                            <th class="grid-th" style="width:20%; text-align:center;">Bộ môn</th>
+                            <th class="grid-th" style="width:16%; text-align:center;">Thời gian</th>
+                            <th class="grid-th" style="width:10%; text-align:center;">Dự kiến</th>
+                            <th class="grid-th" style="width:10%; text-align:center;">Tiết trừ</th>
+                            <th class="grid-th" style="width:10%; text-align:center;">Thực dạy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHTML}
+                        <tr>
+                            <td colspan="4" class="grid-td" style="text-align:center; font-weight:bold; text-transform:uppercase;">TỔNG CỘNG</td>
+                            <td class="grid-td" style="text-align:center; font-weight:bold;">${sumPlanned}</td>
+                            <td class="grid-td" style="text-align:center; font-weight:bold;">${sumDeducted}</td>
+                            <td class="grid-td" style="text-align:center; font-weight:bold;">${sumActual}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+
+            downloadWordBlob(wrapWordA4Document('Tổng hợp tiết dạy HSKT toàn bộ giáo viên', bodyHTML), `Tong_Hop_HSKT_Toan_Bo_GV_${formatDateISO(new Date())}.doc`);
+            showToast('Đã xuất file Word tổng hợp toàn bộ giáo viên!', 'success');
+        }
+
+        function adminExportSingleTeacherWord() {
+            const rec = adminTeachers.find(t => t.id === adminSelectedId);
+            if (!rec) return;
+            const stats = computeStatsForState(rec.data);
+            const monthKeys = Object.keys(stats.monthlyMap).sort();
+            if (monthKeys.length === 0) {
+                showToast('Giáo viên này chưa có dữ liệu tháng để xuất Word!', 'warning');
+                return;
+            }
+            const cfg = rec.data.config;
+            const school = escapeHTML(cfg.schoolName || '........................................');
+            const location = escapeHTML(cfg.location || '...............');
+            const teacher = escapeHTML(cfg.teacherName || '........................................');
+            const department = escapeHTML(cfg.department || '....................');
+
+            const pagesHTML = monthKeys.map((mKey, idx) => {
+                const mData = stats.monthlyMap[mKey];
+                const rows = Array.from(mData.groups.values()).filter(r => r.planned > 0 || r.actual > 0 || r.deducted > 0);
+                let monthActualTotal = 0;
+                const rowsHTML = rows.map((r, rIdx) => {
+                    monthActualTotal += r.actual;
+                    const noteText = Array.from(r.notesMap.values()).map(n => `Nghỉ ${n.count} tiết: nghỉ ngày ${formatVNShortDate(n.vnDate)} (${n.reason})`).join('; ');
+                    return `
+                        <tr>
+                            <td class="grid-td" style="text-align:center;">${rIdx + 1}</td>
+                            <td class="grid-td" style="text-align:left;">${escapeHTML(r.className)} (${escapeHTML(r.subject)})</td>
+                            <td class="grid-td" style="text-align:center; font-weight:bold;">${r.actual}</td>
+                            <td class="grid-td" style="text-align:left;">${escapeHTML(noteText)}</td>
+                        </tr>
+                    `;
+                }).join('');
+                const pageBreakTag = idx < monthKeys.length - 1 ? `<br clear="all" style="page-break-before: always;" />` : '';
+                return `
+                    <div>
+                        <table class="no-border-table" style="width:100%; margin-bottom: 8pt;">
+                            <tr>
+                                <td style="width:75%; text-align:left;">Đơn vị: ${school}</td>
+                                <td style="width:25%; text-align:right; font-weight:bold;">Mẫu 1</td>
+                            </tr>
+                        </table>
+                        <div style="text-align:center; font-weight:bold; text-transform:uppercase; margin: 6pt 0 10pt 0;">
+                            <div>BẢNG KÊ KHAI</div>
+                            <div>SỐ GIỜ DẠY (TIẾT DẠY) Ở LỚP CÓ NGƯỜI KHUYẾT TẬT</div>
+                            <div>THÁNG ${mData.monthNum} NĂM ${mData.yearNum}</div>
+                        </div>
+                        <div style="margin-bottom: 8pt;">
+                            <div>Giáo viên giảng dạy: ${teacher}</div>
+                            <div>Bộ môn: ${department}</div>
+                        </div>
+                        <table class="grid-table">
+                            <thead>
+                                <tr>
+                                    <th class="grid-th" style="width:10%; text-align:center;">STT</th>
+                                    <th class="grid-th" style="width:35%; text-align:center;">Lớp có người khuyết tật</th>
+                                    <th class="grid-th" style="width:20%; text-align:center;">Tổng số giờ dạy/tiết dạy</th>
+                                    <th class="grid-th" style="width:35%; text-align:center;">Ghi chú</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHTML}
+                                <tr>
+                                    <td colspan="2" class="grid-td" style="text-align:center; font-weight:bold; text-transform:uppercase;">TỔNG CỘNG</td>
+                                    <td class="grid-td" style="text-align:center; font-weight:bold;">${monthActualTotal}</td>
+                                    <td class="grid-td"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="no-border-table" style="width:100%; margin-top: 14pt;">
+                            <tr>
+                                <td style="width:45%;"></td>
+                                <td style="width:55%; text-align:center;">
+                                    <div style="font-style:italic;">${location}, ngày ….. tháng …… năm ……</div>
+                                    <div style="font-weight:bold; margin-top:2pt;">Người kê khai</div>
+                                    <div style="height:70pt;">&nbsp;</div>
+                                    <div style="font-weight:bold;">${teacher}</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="no-border-table" style="width:100%; margin-top: 12pt;">
+                            <tr>
+                                <td style="width:50%; text-align:center; font-weight:bold;">Xác nhận của Tổ trưởng chuyên môn</td>
+                                <td style="width:50%; text-align:center; font-weight:bold;">Xác nhận của Thủ trưởng đơn vị</td>
+                            </tr>
+                        </table>
+                    </div>
+                    ${pageBreakTag}
+                `;
+            }).join('');
+
+            downloadWordBlob(wrapWordA4Document(`Bảng kê khai HSKT - ${cfg.teacherName}`, pagesHTML), `Bang_Ke_Khai_HSKT_${(cfg.teacherName || 'GV').replace(/\s+/g, '_')}.doc`);
+            showToast(`Đã xuất file Word Mẫu 1 cho GV "${cfg.teacherName || ''}"!`, 'success');
+        }
+
+        // --- UI UTILITIES ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                warning: 'bg-amber-500 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span class="leading-snug">${escapeHTML(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openConfirmDialog(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-dialog-modal');
+            document.getElementById('confirm-dialog-title').textContent = title;
+            document.getElementById('confirm-dialog-msg').textContent = message;
+            const okBtn = document.getElementById('confirm-dialog-ok');
+            const cancelBtn = document.getElementById('confirm-dialog-cancel');
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+            okBtn.onclick = () => {
+                close();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            cancelBtn.onclick = close;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+
+</html>

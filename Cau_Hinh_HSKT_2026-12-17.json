@@ -553,7 +553,7 @@
   },
   "leaves": [
     {
-      "id": "lv_hol_2026-11-24_twc",
+      "id": "lv_hol_2026-11-24_510",
       "date": "2026-11-24",
       "session": "ALL",
       "period": "ALL",
@@ -561,7 +561,7 @@
       "isAutoHoliday": true
     },
     {
-      "id": "lv_hol_2027-01-01_idv",
+      "id": "lv_hol_2027-01-01_j6s",
       "date": "2027-01-01",
       "session": "ALL",
       "period": "ALL",
@@ -569,11 +569,11 @@
       "isAutoHoliday": true
     },
     {
-      "id": "lv_1797474016849_6g2a",
-      "date": "2027-01-01",
-      "session": "ALL",
-      "period": "ALL",
-      "reason": "Tết dương lịch 2027"
+      "id": "lv_1797483489255_8xnk",
+      "date": "2026-11-02",
+      "session": "Sáng",
+      "period": "4",
+      "reason": "Dẫn học sinh đi thi Robotics"
     }
   ]
 }
