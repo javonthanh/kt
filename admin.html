@@ -42,13 +42,16 @@
             width: 6px;
             height: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 9999px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
@@ -58,14 +61,16 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    </div>
 
     <!-- Header -->
     <header class="bg-indigo-900 text-white sticky top-0 z-30 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-700 border border-indigo-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-indigo-700 border border-indigo-500 text-white flex items-center justify-center shadow-sm shrink-0">
                         <i class="fa-solid fa-users-gear text-lg"></i>
                     </div>
                     <div>
@@ -74,7 +79,7 @@
                         </h1>
                         <p class="text-xs text-indigo-200 flex items-center gap-1.5 mt-0.5">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                            Quản lý nhiều giáo viên từ tệp JSON • Tổng hợp toàn trường & Xuất Word
+                            Quản lý nhiều giáo viên từ tệp dữ liệu • Tổng hợp toàn trường & Xuất Word
                         </p>
                     </div>
                 </div>
@@ -86,10 +91,12 @@
                         <i class="fa-solid fa-arrow-left"></i>
                         <span>Trang Giáo viên</span>
                     </a>
-                    <label class="px-3.5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg cursor-pointer transition flex items-center gap-1.5 shadow-sm">
+                    <label
+                        class="px-3.5 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg cursor-pointer transition flex items-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-file-import"></i>
-                        <span>Import JSON giáo viên</span>
-                        <input type="file" id="admin-json-import-input" accept=".json" multiple class="hidden" onchange="adminImportTeacherJSONs(event)">
+                        <span>Import dữ liệu giáo viên</span>
+                        <input type="file" id="admin-json-import-input" accept=".json" multiple class="hidden"
+                            onchange="adminImportTeacherJSONs(event)">
                     </label>
                     <button onclick="adminExportSummaryWord()"
                         class="px-3.5 py-2 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-sm">
@@ -110,7 +117,7 @@
                 <button onclick="adminExportBackupAllJSON()"
                     class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
                     <i class="fa-solid fa-download text-slate-500"></i>
-                    <span>Sao lưu DS JSON</span>
+                    <span>Sao lưu Dữ liệu giáo viên</span>
                 </button>
                 <button onclick="adminClearAllTeachers()"
                     class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
@@ -141,7 +148,8 @@
         </section>
 
         <!-- ALL TEACHERS SUMMARY TABLE -->
-        <section id="admin-all-table-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <section id="admin-all-table-card"
+            class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <h2 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
                     <i class="fa-solid fa-table-list text-emerald-400"></i>
@@ -185,7 +193,8 @@
         <section id="admin-single-detail-card" class="hidden space-y-6">
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <h2 id="admin-single-title" class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                    <h2 id="admin-single-title"
+                        class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
                         <i class="fa-solid fa-user-tie text-primary-400"></i>
                         <span>Chi tiết giáo viên</span>
                     </h2>
@@ -203,7 +212,9 @@
                     </div>
                 </div>
                 <div class="p-5 space-y-5">
-                    <div id="admin-single-meta" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4"></div>
+                    <div id="admin-single-meta"
+                        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    </div>
 
                     <!-- Lớp / Môn Summary -->
                     <div>
@@ -221,7 +232,8 @@
                                         <th class="py-2.5 px-3 text-center font-bold w-24">TB/Tuần</th>
                                         <th class="py-2.5 px-3 text-center font-bold w-24">Dự kiến</th>
                                         <th class="py-2.5 px-3 text-center font-bold w-24 text-rose-700">Tiết trừ</th>
-                                        <th class="py-2.5 px-3 text-center font-bold w-24 text-emerald-700">Thực dạy</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-24 text-emerald-700">Thực dạy
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-single-tbody" class="divide-y divide-slate-200"></tbody>
@@ -241,19 +253,33 @@
                                 Chưa chọn tuần
                             </span>
                         </div>
-                        <div id="admin-single-tkb-badges" class="flex flex-wrap gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                        <div id="admin-single-tkb-badges"
+                            class="flex flex-wrap gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
                         <div class="overflow-x-auto rounded-xl border border-slate-300">
                             <table class="w-full border-collapse min-w-[740px] text-sm">
                                 <thead>
                                     <tr class="bg-slate-100 text-slate-700 border-b border-slate-300 text-xs">
-                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-16">Buổi</th>
-                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-12">Tiết</th>
-                                        <th id="admin-tkb-head-2" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 2</th>
-                                        <th id="admin-tkb-head-3" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 3</th>
-                                        <th id="admin-tkb-head-4" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 4</th>
-                                        <th id="admin-tkb-head-5" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 5</th>
-                                        <th id="admin-tkb-head-6" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 6</th>
-                                        <th id="admin-tkb-head-7" class="py-2 px-2 text-center font-bold w-[14.5%]">Thứ 7</th>
+                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-16">Buổi
+                                        </th>
+                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-12">Tiết
+                                        </th>
+                                        <th id="admin-tkb-head-2"
+                                            class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">
+                                            Thứ 2</th>
+                                        <th id="admin-tkb-head-3"
+                                            class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">
+                                            Thứ 3</th>
+                                        <th id="admin-tkb-head-4"
+                                            class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">
+                                            Thứ 4</th>
+                                        <th id="admin-tkb-head-5"
+                                            class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">
+                                            Thứ 5</th>
+                                        <th id="admin-tkb-head-6"
+                                            class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">
+                                            Thứ 6</th>
+                                        <th id="admin-tkb-head-7" class="py-2 px-2 text-center font-bold w-[14.5%]">Thứ
+                                            7</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-single-tkb-tbody" class="divide-y divide-slate-200"></tbody>
@@ -311,7 +337,8 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
             <div>Trang Quản trị (Admin) - Quản lý & Tổng hợp Tiết dạy HSKT</div>
             <div>Dữ liệu được lưu cục bộ trên trình duyệt (LocalStorage)</div>
         </div>
@@ -322,7 +349,8 @@
         class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl border border-slate-200 p-5 space-y-4">
             <div class="flex items-start gap-3">
-                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <div
+                    class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-triangle-exclamation text-lg"></i>
                 </div>
                 <div>
@@ -334,7 +362,8 @@
                 <button id="confirm-dialog-cancel"
                     class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">Hủy</button>
                 <button id="confirm-dialog-ok"
-                    class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">Đồng ý</button>
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-xl transition">Đồng
+                    ý</button>
             </div>
         </div>
     </div>
@@ -722,7 +751,7 @@
                 if (enriched.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">
                         <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
-                        Chưa có dữ liệu giáo viên nào. Hãy nhấn <strong>Import JSON giáo viên</strong> ở góc trên bên phải.
+                        Chưa có dữ liệu giáo viên nào. Hãy nhấn <strong>Import dữ liệu giáo viên</strong> ở góc trên bên phải.
                     </td></tr>`;
                 } else {
                     tbody.innerHTML = enriched.map(({ rec, stats }, idx) => {
