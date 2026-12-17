@@ -90,7 +90,7 @@
                             HỌC SINH KHUYẾT TẬT</h1>
                         <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-                            Tự động lưu trữ cục bộ (LocalStorage) & Xuất biểu mẫu Word chuẩn Mẫu 1
+                            Tự động lưu trữ cục bộ (LocalStorage) & Xuất biểu mẫu Word
                         </p>
                     </div>
                 </div>
@@ -340,7 +340,8 @@
                 <p class="text-xs text-slate-500 flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-info text-primary-500"></i>
                     Nhấn trực tiếp vào từng ô tiết học để nhập hoặc chỉnh sửa <strong>Tên lớp</strong> và <strong>Môn
-                        học có HSKT</strong>. Các tiết trùng ngày nghỉ ở Mục 2 sẽ tự động <strong>đổi màu đỏ nhạt</strong> kèm ghi chú lý do nghỉ.
+                        học có HSKT</strong>. Các tiết trùng ngày nghỉ ở Mục 2 sẽ tự động <strong>đổi màu đỏ
+                        nhạt</strong> kèm ghi chú lý do nghỉ.
                 </p>
 
                 <div class="overflow-x-auto rounded-xl border border-slate-300">
@@ -349,15 +350,20 @@
                             <tr class="bg-slate-100 text-slate-700 border-b border-slate-300">
                                 <th class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-20">Buổi</th>
                                 <th class="py-2.5 px-2 text-center font-bold border-r border-slate-300 w-14">Tiết</th>
-                                <th id="tkb-head-day-2" class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 2
+                                <th id="tkb-head-day-2"
+                                    class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 2
                                 </th>
-                                <th id="tkb-head-day-3" class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 3
+                                <th id="tkb-head-day-3"
+                                    class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 3
                                 </th>
-                                <th id="tkb-head-day-4" class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 4
+                                <th id="tkb-head-day-4"
+                                    class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 4
                                 </th>
-                                <th id="tkb-head-day-5" class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 5
+                                <th id="tkb-head-day-5"
+                                    class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 5
                                 </th>
-                                <th id="tkb-head-day-6" class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 6
+                                <th id="tkb-head-day-6"
+                                    class="py-2.5 px-3 text-center font-bold border-r border-slate-300 w-[14%]">Thứ 6
                                 </th>
                                 <th id="tkb-head-day-7" class="py-2.5 px-3 text-center font-bold w-[14%]">Thứ 7</th>
                             </tr>
@@ -580,7 +586,7 @@
     <footer class="bg-white border-t border-slate-200 py-4 mt-8">
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <div>Phần mềm Quản lý & Thống kê Giờ dạy Học sinh Khuyết tật (Chuẩn Mẫu 1 - Times New Roman 13pt)</div>
+            <div>Phần mềm Quản lý & Thống kê Giờ dạy Học sinh Khuyết tật (Thanh: 0387 760 187)</div>
             <div>Dữ liệu được lưu an toàn trực tiếp trên trình duyệt của bạn.</div>
         </div>
     </footer>
@@ -738,7 +744,8 @@
                             class="text-[11px] font-semibold text-slate-500 hover:underline">Bỏ chọn</button>
                     </div>
                 </div>
-                <div id="copy-tkb-weeks-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-60 overflow-y-auto p-1">
+                <div id="copy-tkb-weeks-list"
+                    class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-60 overflow-y-auto p-1">
                 </div>
                 <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
                     <button type="button" onclick="closeCopyTKBModal()"
@@ -1290,11 +1297,10 @@
                 const wkCount = Object.keys(getTKBForWeek(w)).length;
                 return `
                     <button type="button" onclick="switchTKBWeek(${w})"
-                        class="px-2.5 py-1 text-xs font-semibold rounded-full border transition flex items-center gap-1 ${
-                            isActive
-                                ? 'bg-primary-600 text-white border-primary-600 shadow-xs'
-                                : 'bg-white text-slate-700 border-slate-300 hover:border-primary-400 hover:bg-primary-50'
-                        }">
+                        class="px-2.5 py-1 text-xs font-semibold rounded-full border transition flex items-center gap-1 ${isActive
+                        ? 'bg-primary-600 text-white border-primary-600 shadow-xs'
+                        : 'bg-white text-slate-700 border-slate-300 hover:border-primary-400 hover:bg-primary-50'
+                    }">
                         <span>T${w}</span>
                         <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500'}">${wkCount}</span>
                     </button>

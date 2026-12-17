@@ -104,31 +104,19 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Teacher Selector Menu & Stats -->
+        <!-- Summary Stats & Backup Actions -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
-                        <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
-                        Chọn giáo viên xem:
-                    </span>
-                    <select id="admin-teacher-selector" onchange="adminSelectTeacher(this.value)"
-                        class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none min-w-[260px]">
-                        <option value="ALL">📊 Tổng hợp toàn bộ giáo viên</option>
-                    </select>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="adminExportBackupAllJSON()"
-                        class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-download text-slate-500"></i>
-                        <span>Sao lưu DS JSON</span>
-                    </button>
-                    <button onclick="adminClearAllTeachers()"
-                        class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-trash-can"></i>
-                        <span>Xóa hết danh sách</span>
-                    </button>
-                </div>
+            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-end gap-2">
+                <button onclick="adminExportBackupAllJSON()"
+                    class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download text-slate-500"></i>
+                    <span>Sao lưu DS JSON</span>
+                </button>
+                <button onclick="adminClearAllTeachers()"
+                    class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Xóa hết danh sách</span>
+                </button>
             </div>
 
             <!-- Summary Cards -->
@@ -154,11 +142,21 @@
 
         <!-- ALL TEACHERS SUMMARY TABLE -->
         <section id="admin-all-table-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <h2 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
                     <i class="fa-solid fa-table-list text-emerald-400"></i>
                     <span>Bảng tổng hợp tiết dạy toàn bộ giáo viên</span>
                 </h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-200 uppercase flex items-center gap-1.5">
+                        <i class="fa-solid fa-chalkboard-user text-indigo-300"></i>
+                        Chọn giáo viên xem:
+                    </span>
+                    <select id="admin-teacher-selector" onchange="adminSelectTeacher(this.value)"
+                        class="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none min-w-[230px]">
+                        <option value="ALL">📊 Tổng hợp toàn bộ giáo viên</option>
+                    </select>
+                </div>
             </div>
             <div class="p-4 sm:p-5">
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
@@ -231,6 +229,38 @@
                         </div>
                     </div>
 
+                    <!-- TKB theo tuần (dạng badge nhỏ) -->
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xs font-bold uppercase text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-table-cells text-primary-600"></i>
+                                Thời khóa biểu (TKB) theo tuần
+                            </h3>
+                            <span id="admin-single-tkb-week-label"
+                                class="text-xs font-semibold text-primary-700 bg-primary-50 border border-primary-200 px-2.5 py-0.5 rounded-full">
+                                Chưa chọn tuần
+                            </span>
+                        </div>
+                        <div id="admin-single-tkb-badges" class="flex flex-wrap gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-300">
+                            <table class="w-full border-collapse min-w-[740px] text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-300 text-xs">
+                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-16">Buổi</th>
+                                        <th class="py-2 px-2 text-center font-bold border-r border-slate-300 w-12">Tiết</th>
+                                        <th id="admin-tkb-head-2" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 2</th>
+                                        <th id="admin-tkb-head-3" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 3</th>
+                                        <th id="admin-tkb-head-4" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 4</th>
+                                        <th id="admin-tkb-head-5" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 5</th>
+                                        <th id="admin-tkb-head-6" class="py-2 px-2 text-center font-bold border-r border-slate-300 w-[14.5%]">Thứ 6</th>
+                                        <th id="admin-tkb-head-7" class="py-2 px-2 text-center font-bold w-[14.5%]">Thứ 7</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-single-tkb-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
                     <!-- Leaves list -->
                     <div>
                         <h3 class="text-xs font-bold uppercase text-slate-600 mb-2 flex items-center gap-1.5">
@@ -248,6 +278,28 @@
                                     </tr>
                                 </thead>
                                 <tbody id="admin-single-leaves-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Chi tiết các tiết nghỉ (bị trừ) -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase text-slate-600 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check text-rose-600"></i>
+                            Chi tiết các tiết nghỉ (trùng TKB)
+                        </h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full border-collapse min-w-[660px] text-sm">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                        <th class="py-2.5 px-3 text-center font-bold w-12">STT</th>
+                                        <th class="py-2.5 px-4 text-left font-bold w-32">Ngày</th>
+                                        <th class="py-2.5 px-4 text-left font-bold">Lớp (Môn)</th>
+                                        <th class="py-2.5 px-3 text-center font-bold w-36">Tiết thứ</th>
+                                        <th class="py-2.5 px-4 text-left font-bold">Lý do</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-single-deductions-tbody" class="divide-y divide-slate-200"></tbody>
                             </table>
                         </div>
                     </div>
@@ -289,18 +341,27 @@
 
     <script>
         const ADMIN_STORAGE_KEY = 'hskt_admin_teachers_v1';
+        const DAYS_OF_WEEK = [
+            { id: 2, label: 'Thứ 2' },
+            { id: 3, label: 'Thứ 3' },
+            { id: 4, label: 'Thứ 4' },
+            { id: 5, label: 'Thứ 5' },
+            { id: 6, label: 'Thứ 6' },
+            { id: 7, label: 'Thứ 7' }
+        ];
         const SESSIONS = ['Sáng', 'Chiều'];
         const PERIODS = [1, 2, 3, 4, 5];
 
         let adminTeachers = [];
         let adminSelectedId = 'ALL';
+        let adminActiveTKBWeek = null;
 
+        // --- INITIALIZATION & STORAGE ---
         window.addEventListener('DOMContentLoaded', () => {
             loadAdminTeachers();
             renderAdminDashboard();
         });
 
-        // --- STORAGE ---
         function loadAdminTeachers() {
             try {
                 const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
@@ -315,40 +376,10 @@
             try {
                 localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminTeachers));
             } catch (e) {
-                showToast('Không thể lưu dữ liệu vào LocalStorage!', 'error');
+                showToast('Không thể lưu danh sách vào LocalStorage!', 'error');
             }
         }
 
-        // --- DATE HELPERS ---
-        function parseLocalDate(dateStr) {
-            if (!dateStr) return null;
-            const [y, m, d] = dateStr.split('-').map(Number);
-            if (!y || !m || !d) return null;
-            return new Date(y, m - 1, d);
-        }
-
-        function formatDateVN(dateObj) {
-            if (!dateObj || isNaN(dateObj.getTime())) return '--/--/----';
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const y = dateObj.getFullYear();
-            return `${d}/${m}/${y}`;
-        }
-
-        function formatDateISO(dateObj) {
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const y = dateObj.getFullYear();
-            return `${y}-${m}-${d}`;
-        }
-
-        function formatVNShortDate(vnDate) {
-            const parts = vnDate.split('/');
-            if (parts.length !== 3) return vnDate;
-            return `${parseInt(parts[0], 10)}/${parseInt(parts[1], 10)}/${parts[2]}`;
-        }
-
-        // --- DATA NORMALIZATION & STATS ENGINE ---
         function normalizeTeacherPayload(parsed, fileName = '') {
             let weeklyTkb = parsed.weeklyTkb || {};
             if (Object.keys(weeklyTkb).length === 0 && parsed.tkb) {
@@ -369,8 +400,9 @@
                 endDate: '',
                 ...(parsed.config || {})
             };
+            const id = 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
             return {
-                id: 'gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                id,
                 fileName,
                 importedAt: new Date().toISOString(),
                 data: {
@@ -381,14 +413,43 @@
             };
         }
 
+        // --- DATE HELPERS ---
+        function parseLocalDate(dateStr) {
+            if (!dateStr) return null;
+            const [y, m, d] = dateStr.split('-').map(Number);
+            if (!y || !m || !d) return null;
+            return new Date(y, m - 1, d);
+        }
+
+        function formatDateISO(dateObj) {
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const y = dateObj.getFullYear();
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDateVN(dateObj) {
+            if (!dateObj || isNaN(dateObj.getTime())) return '--/--/----';
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const y = dateObj.getFullYear();
+            return `${d}/${m}/${y}`;
+        }
+
+        function formatVNShortDate(vnDate) {
+            const parts = String(vnDate || '').split('/');
+            if (parts.length !== 3) return vnDate;
+            return `${parseInt(parts[0], 10)}/${parseInt(parts[1], 10)}/${parts[2]}`;
+        }
+
         function getEndDateObj(cfg) {
-            if (cfg.endDate) {
+            if (cfg && cfg.endDate) {
                 const parsed = parseLocalDate(cfg.endDate);
                 if (parsed) return parsed;
             }
-            const start = parseLocalDate(cfg.startDate);
-            const startW = parseInt(cfg.startWeek, 10);
-            const endW = parseInt(cfg.endWeek, 10);
+            const start = parseLocalDate(cfg?.startDate);
+            const startW = parseInt(cfg?.startWeek, 10);
+            const endW = parseInt(cfg?.endWeek, 10);
             if (!start || !startW || !endW || endW < startW) return null;
             const totalWeeks = endW - startW + 1;
             const end = new Date(start);
@@ -406,6 +467,7 @@
 
             const groupMap = new Map();
             const monthlyMap = {};
+            const deductions = [];
             let totalPlanned = 0;
             let totalDeducted = 0;
             let totalActual = 0;
@@ -493,6 +555,16 @@
                                         mg.notesMap.set(noteKey, { vnDate, reason: matchedLeave.reason, count: 0 });
                                     }
                                     mg.notesMap.get(noteKey).count++;
+                                    deductions.push({
+                                        isoDate,
+                                        vnDate,
+                                        weekNum,
+                                        className: cell.className,
+                                        subject: cell.subject,
+                                        session,
+                                        period,
+                                        reason: matchedLeave.reason
+                                    });
                                 } else {
                                     og.actualTotal++;
                                     mg.actual++;
@@ -510,7 +582,7 @@
                 weeklyAvg: (g.plannedTotal / totalWeeksCount).toFixed(1).replace(/\.0$/, '')
             }));
 
-            return { groups, monthlyMap, totalPlanned, totalDeducted, totalActual };
+            return { groups, monthlyMap, deductions, totalPlanned, totalDeducted, totalActual };
         }
 
         // --- IMPORT / DELETE / SELECT ---
@@ -559,6 +631,7 @@
 
         function adminSelectTeacher(teacherId) {
             adminSelectedId = teacherId || 'ALL';
+            adminActiveTKBWeek = null;
             renderAdminDashboard();
         }
 
@@ -566,14 +639,14 @@
             const target = adminTeachers.find(t => t.id === teacherId);
             if (!target) return;
             openConfirmDialog(
-                'Xóa giáo viên',
-                `Bạn có chắc chắn muốn xóa dữ liệu của giáo viên "${target.data.config.teacherName || 'Chưa rõ tên'}" khỏi bảng tổng hợp?`,
+                'Xóa giáo viên khỏi danh sách Admin',
+                `Bạn có chắc chắn muốn xóa dữ liệu của giáo viên "${target.data.config.teacherName || 'Chưa rõ tên'}"?`,
                 () => {
                     adminTeachers = adminTeachers.filter(t => t.id !== teacherId);
                     if (adminSelectedId === teacherId) adminSelectedId = 'ALL';
                     saveAdminTeachers();
                     renderAdminDashboard();
-                    showToast('Đã xóa giáo viên khỏi danh sách', 'info');
+                    showToast('Đã xóa giáo viên khỏi danh sách Admin', 'info');
                 }
             );
         }
@@ -581,14 +654,14 @@
         function adminClearAllTeachers() {
             if (adminTeachers.length === 0) return;
             openConfirmDialog(
-                'Xóa toàn bộ danh sách',
-                'Thao tác này sẽ xóa toàn bộ giáo viên đã import. Bạn có chắc chắn muốn tiếp tục?',
+                'Xóa toàn bộ danh sách giáo viên',
+                'Thao tác này sẽ xóa toàn bộ các giáo viên đã import trong trang Admin. Bạn có chắc chắn muốn tiếp tục?',
                 () => {
                     adminTeachers = [];
                     adminSelectedId = 'ALL';
                     saveAdminTeachers();
                     renderAdminDashboard();
-                    showToast('Đã xóa sạch danh sách giáo viên', 'info');
+                    showToast('Đã xóa sạch danh sách giáo viên Admin', 'info');
                 }
             );
         }
@@ -598,19 +671,19 @@
                 showToast('Chưa có dữ liệu để sao lưu!', 'warning');
                 return;
             }
-            const blob = new Blob([JSON.stringify(adminTeachers, null, 2)], { type: 'application/json' });
+            const dataStr = JSON.stringify(adminTeachers, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Danh_Sach_GV_HSKT_${formatDateISO(new Date())}.json`;
+            a.download = `Sao_Luu_Admin_HSKT_${formatDateISO(new Date())}.json`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('Đã tải xuống file sao lưu toàn bộ danh sách GV!', 'success');
+            showToast('Đã tải xuống file sao lưu danh sách giáo viên!', 'success');
         }
 
-        // --- RENDERING ---
         function renderAdminDashboard() {
             const selector = document.getElementById('admin-teacher-selector');
             if (selector) {
@@ -647,7 +720,7 @@
                 singleCard.classList.add('hidden');
                 const tbody = document.getElementById('admin-summary-tbody');
                 if (enriched.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="8" class="py-12 text-center text-slate-400">
+                    tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">
                         <i class="fa-solid fa-folder-open text-3xl mb-2 block"></i>
                         Chưa có dữ liệu giáo viên nào. Hãy nhấn <strong>Import JSON giáo viên</strong> ở góc trên bên phải.
                     </td></tr>`;
@@ -699,10 +772,10 @@
                 const s = found.stats;
                 document.getElementById('admin-single-title').innerHTML = `<i class="fa-solid fa-user-tie text-primary-400"></i><span>Chi tiết GV: ${escapeHTML(c.teacherName || '(Chưa đặt tên)')}</span>`;
                 document.getElementById('admin-single-meta').innerHTML = `
-                    <div><span class="text-slate-500">Đơn vị:</span> <strong class="text-slate-800 block mt-0.5">${escapeHTML(c.schoolName || '-')}</strong></div>
-                    <div><span class="text-slate-500">Bộ môn:</span> <strong class="text-slate-800 block mt-0.5">${escapeHTML(c.department || '-')}</strong></div>
-                    <div><span class="text-slate-500">Thời gian:</span> <strong class="text-slate-800 block mt-0.5">Tuần ${c.startWeek || '...'} → ${c.endWeek || '...'}</strong></div>
-                    <div><span class="text-slate-500">Thực dạy / Dự kiến:</span> <strong class="text-emerald-700 block mt-0.5">${s.totalActual} / ${s.totalPlanned} tiết (Trừ: ${s.totalDeducted})</strong></div>
+                    <div><span class="text-slate-500">Đơn vị:</span> <strong class="text-slate-800 block">${escapeHTML(c.schoolName || '-')}</strong></div>
+                    <div><span class="text-slate-500">Bộ môn:</span> <strong class="text-slate-800 block">${escapeHTML(c.department || '-')}</strong></div>
+                    <div><span class="text-slate-500">Thời gian:</span> <strong class="text-slate-800 block">Tuần ${c.startWeek || '...'} → ${c.endWeek || '...'}</strong></div>
+                    <div><span class="text-slate-500">Tổng thực dạy / Dự kiến:</span> <strong class="text-emerald-700 block">${s.totalActual} / ${s.totalPlanned} tiết (Trừ: ${s.totalDeducted})</strong></div>
                 `;
 
                 const singleTbody = document.getElementById('admin-single-tbody');
@@ -722,29 +795,47 @@
                     `).join('');
                 }
 
+                renderAdminSingleTKB(found.rec);
+
                 const leavesTbody = document.getElementById('admin-single-leaves-tbody');
                 const sortedLeaves = [...(found.rec.data.leaves || [])].sort((a, b) => a.date.localeCompare(b.date));
                 if (sortedLeaves.length === 0) {
-                    leavesTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">Không có ngày nghỉ nào được khai báo.</td></tr>`;
+                    leavesTbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400">Giáo viên này không có lịch nghỉ nào.</td></tr>`;
                 } else {
                     leavesTbody.innerHTML = sortedLeaves.map((lv, idx) => {
                         const d = parseLocalDate(lv.date);
                         const sLabel = lv.session === 'ALL' ? 'Cả ngày' : `Buổi ${lv.session}`;
-                        const pLabel = lv.period === 'ALL' ? 'Tất cả tiết' : `Tiết ${lv.period}`;
+                        const pLabel = lv.period === 'ALL' ? '' : ` - Tiết ${lv.period}`;
                         return `
                             <tr class="hover:bg-slate-50">
                                 <td class="py-2.5 px-3 text-center">${idx + 1}</td>
                                 <td class="py-2.5 px-4 font-semibold text-slate-800">${formatDateVN(d)}</td>
-                                <td class="py-2.5 px-3 text-center text-xs"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md">${sLabel}${lv.session !== 'ALL' ? ' - ' + pLabel : ''}</span></td>
+                                <td class="py-2.5 px-3 text-center text-xs"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md">${sLabel}${pLabel}</span></td>
                                 <td class="py-2.5 px-4 text-slate-700">${escapeHTML(lv.reason)}</td>
                             </tr>
                         `;
                     }).join('');
                 }
+
+                const dedTbody = document.getElementById('admin-single-deductions-tbody');
+                if (dedTbody) {
+                    if (!s.deductions || s.deductions.length === 0) {
+                        dedTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Không có tiết dạy HSKT nào bị trùng lịch nghỉ.</td></tr>`;
+                    } else {
+                        dedTbody.innerHTML = s.deductions.map((d, idx) => `
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-2.5 px-3 text-center">${idx + 1}</td>
+                                <td class="py-2.5 px-4 font-semibold text-slate-800">${d.vnDate}</td>
+                                <td class="py-2.5 px-4 font-medium text-slate-800">Lớp ${escapeHTML(d.className)} (${escapeHTML(d.subject)})</td>
+                                <td class="py-2.5 px-3 text-center text-xs"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-md">${d.session} - Tiết ${d.period}</span></td>
+                                <td class="py-2.5 px-4 text-slate-700">${escapeHTML(d.reason)}</td>
+                            </tr>
+                        `).join('');
+                    }
+                }
             }
         }
 
-        // --- EXPORT WORD ---
         function wrapWordA4Document(title, innerBodyHTML) {
             return `
                 <html xmlns:o='urn:schemas-microsoft-com:office:office'
@@ -754,18 +845,149 @@
                     <meta charset="utf-8">
                     <title>${escapeHTML(title)}</title>
                     <style>
-                        @page WordSection1 { size: A4 portrait; margin: 2cm 2cm 2cm 2cm; }
+                        @page WordSection1 { size: A4 portrait; margin: 1.5cm 2cm 1.5cm 2cm; }
                         div.WordSection1 { page: WordSection1; }
-                        body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.3; color: #000; }
-                        table.grid-table { border-collapse: collapse; border: 1px solid #000; font-family: "Times New Roman", Times, serif; font-size: 13pt; width: 100%; }
-                        th.grid-th, td.grid-td { border: 1px solid #000; padding: 5pt 6pt; vertical-align: middle; }
+                        body { font-family: "Times New Roman", Times, serif; font-size: 13pt; line-height: 1.25; color: #000; }
+                        div.word-page { page-break-after: always; page-break-inside: avoid; }
+                        div.word-page.last-page { page-break-after: auto; }
+                        table.grid-table { border-collapse: collapse; border: 1px solid #000; width: 100%; font-family: "Times New Roman", Times, serif; font-size: 13pt; }
+                        th.grid-th, td.grid-td { border: 1px solid #000; padding: 4pt 6pt; vertical-align: middle; font-family: "Times New Roman", Times, serif; font-size: 13pt; }
                         th.grid-th { font-weight: bold; }
-                        table.no-border-table, table.no-border-table td { border: none !important; border-collapse: collapse; padding: 2pt 4pt; }
+                        table.no-border-table, table.no-border-table td { border: none !important; border-collapse: collapse; padding: 2pt 4pt; font-family: "Times New Roman", Times, serif; font-size: 13pt; }
                     </style>
                 </head>
                 <body><div class="WordSection1">${innerBodyHTML}</div></body>
                 </html>
             `;
+        }
+
+        function renderAdminSingleTKB(rec) {
+            const badgesEl = document.getElementById('admin-single-tkb-badges');
+            const labelEl = document.getElementById('admin-single-tkb-week-label');
+            const tbody = document.getElementById('admin-single-tkb-tbody');
+            if (!badgesEl || !tbody) return;
+
+            const cfg = rec.data.config || {};
+            const startW = parseInt(cfg.startWeek, 10) || 1;
+            const endW = parseInt(cfg.endWeek, 10) || startW;
+            const startObj = parseLocalDate(cfg.startDate);
+            const weeks = [];
+            for (let w = startW; w <= endW; w++) weeks.push(w);
+
+            if (!adminActiveTKBWeek || !weeks.includes(adminActiveTKBWeek)) {
+                adminActiveTKBWeek = weeks[0] || 1;
+            }
+            if (labelEl) labelEl.textContent = `Đang xem: Tuần ${adminActiveTKBWeek}`;
+
+            badgesEl.innerHTML = weeks.map(w => {
+                const isActive = w === adminActiveTKBWeek;
+                const wkObj = (rec.data.weeklyTkb && rec.data.weeklyTkb[w]) || {};
+                const wkCount = Object.keys(wkObj).length;
+                return `
+                    <button type="button" onclick="adminActiveTKBWeek=${w}; renderAdminDashboard();"
+                        class="px-2.5 py-1 text-xs font-semibold rounded-full border transition flex items-center gap-1 ${
+                            isActive
+                                ? 'bg-primary-600 text-white border-primary-600 shadow-xs'
+                                : 'bg-white text-slate-700 border-slate-300 hover:border-primary-400 hover:bg-primary-50'
+                        }">
+                        <span>T${w}</span>
+                        <span class="text-[10px] px-1.5 rounded-full ${isActive ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-500'}">${wkCount}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Cập nhật ngày/tháng trên tiêu đề cột Thứ 2..Thứ 7
+            DAYS_OF_WEEK.forEach(day => {
+                const th = document.getElementById(`admin-tkb-head-${day.id}`);
+                if (!th) return;
+                if (startObj) {
+                    const offsetDays = (adminActiveTKBWeek - startW) * 7 + (day.id - 2);
+                    const d = new Date(startObj);
+                    d.setDate(startObj.getDate() + offsetDays);
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    th.innerHTML = `<div>${day.label}</div><div class="text-[11px] font-medium text-primary-600 mt-0.5">${dd}/${mm}</div>`;
+                } else {
+                    th.textContent = day.label;
+                }
+            });
+
+            const currentTKB = (rec.data.weeklyTkb && rec.data.weeklyTkb[adminActiveTKBWeek]) || {};
+            const leaves = rec.data.leaves || [];
+            tbody.innerHTML = '';
+
+            SESSIONS.forEach((session, sIdx) => {
+                const periodsToShow = PERIODS.filter(period =>
+                    DAYS_OF_WEEK.some(day => Boolean(currentTKB[`${session}_${day.id}_${period}`]))
+                );
+                if (periodsToShow.length === 0) return;
+
+                periodsToShow.forEach((period, pIdx) => {
+                    const tr = document.createElement('tr');
+                    if (pIdx === 0 && sIdx > 0) tr.className = 'border-t-2 border-slate-400';
+
+                    if (pIdx === 0) {
+                        const tdS = document.createElement('td');
+                        tdS.rowSpan = periodsToShow.length;
+                        tdS.className = `py-2 px-2 text-center font-bold border-r border-slate-300 align-middle text-xs ${session === 'Sáng' ? 'bg-amber-50/70 text-amber-900' : 'bg-indigo-50/70 text-indigo-900'}`;
+                        tdS.textContent = session;
+                        tr.appendChild(tdS);
+                    }
+
+                    const tdP = document.createElement('td');
+                    tdP.className = 'py-2 px-2 text-center font-semibold text-slate-600 bg-slate-50/70 border-r border-slate-300 text-xs';
+                    tdP.textContent = period;
+                    tr.appendChild(tdP);
+
+                    DAYS_OF_WEEK.forEach((day, dIdx) => {
+                        const entry = currentTKB[`${session}_${day.id}_${period}`];
+                        let cellIsoDate = null;
+                        if (startObj) {
+                            const offsetDays = (adminActiveTKBWeek - startW) * 7 + (day.id - 2);
+                            const d = new Date(startObj);
+                            d.setDate(startObj.getDate() + offsetDays);
+                            cellIsoDate = formatDateISO(d);
+                        }
+
+                        const matchedLeave = cellIsoDate
+                            ? leaves.find(lv => {
+                                if (lv.date !== cellIsoDate) return false;
+                                const matchSession = (lv.session === 'ALL') || (lv.session === session);
+                                const matchPeriod = (lv.period === 'ALL') || (String(lv.period) === String(period));
+                                return matchSession && matchPeriod;
+                            })
+                            : null;
+
+                        const td = document.createElement('td');
+                        td.className = `p-1.5 ${dIdx < DAYS_OF_WEEK.length - 1 ? 'border-r border-slate-200' : ''} align-top`;
+
+                        if (entry) {
+                            const boxClass = matchedLeave
+                                ? 'bg-rose-50 border-rose-300 text-rose-900'
+                                : 'bg-primary-50 border-primary-200 text-primary-900';
+                            const leaveNote = matchedLeave
+                                ? `<div class="mt-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-medium leading-tight">
+                                        <i class="fa-solid fa-calendar-xmark mr-0.5"></i>Nghỉ: ${escapeHTML(matchedLeave.reason)}
+                                   </div>`
+                                : '';
+                            td.innerHTML = `
+                                <div class="p-1.5 rounded-lg border ${boxClass}">
+                                    <div class="font-bold text-xs">Lớp ${escapeHTML(entry.className)}</div>
+                                    <div class="text-[11px] text-slate-600 mt-0.5 leading-tight">${escapeHTML(entry.subject)}</div>
+                                    ${leaveNote}
+                                </div>
+                            `;
+                        }
+                        tr.appendChild(td);
+                    });
+
+                    tbody.appendChild(tr);
+                });
+            });
+
+            if (tbody.children.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-xs text-slate-400 italic">Tuần ${adminActiveTKBWeek} chưa có tiết dạy HSKT nào.</td></tr>`;
+            }
         }
 
         function downloadWordBlob(htmlContent, filename) {
@@ -870,9 +1092,9 @@
                         </tr>
                     `;
                 }).join('');
-                const pageBreakTag = idx < monthKeys.length - 1 ? `<br clear="all" style="page-break-before: always;" />` : '';
+                const pageBreakTag = idx < monthKeys.length - 1 ? `<br clear="all" style="page-break-before: always; mso-break-type: section-break;" />` : '';
                 return `
-                    <div>
+                    <div class="word-page${idx < monthKeys.length - 1 ? '' : ' last-page'}">
                         <table class="no-border-table" style="width:100%; margin-bottom: 8pt;">
                             <tr>
                                 <td style="width:75%; text-align:left;">Đơn vị: ${school}</td>
