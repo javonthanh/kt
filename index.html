@@ -268,6 +268,7 @@
                                 <th class="py-3 px-4 text-left font-bold w-36">Ngày nghỉ</th>
                                 <th class="py-3 px-3 text-center font-bold w-36">Thứ / Tuần</th>
                                 <th class="py-3 px-3 text-center font-bold w-36">Buổi / Tiết</th>
+                                <th class="py-3 px-4 text-left font-bold w-48">Lớp (Môn)</th>
                                 <th class="py-3 px-4 text-left font-bold">Lý do nghỉ</th>
                                 <th class="py-3 px-3 text-center font-bold w-24">Thao tác</th>
                             </tr>
@@ -1547,6 +1548,7 @@
             saveToLocalStorage();
             renderTKBWeekTabs();
             renderTKBGrid();
+            renderLeavesTable();
             recalculateAndRenderAll();
             validatePrerequisites(false);
             closeTKBModal();
@@ -1554,16 +1556,17 @@
         }
 
         function declareLeaveFromTKBModal() {
-            const session = document.getElementById('modal-tkb-session').value;
-            const dayId = parseInt(document.getElementById('modal-tkb-day').value, 10);
-            const period = String(document.getElementById('modal-tkb-period').value);
+            appState.weeklyTkb[activeTKBWeek][key] = { className, subject };
 
-            const startObj = parseLocalDate(appState.config.startDate);
-            const startW = parseInt(appState.config.startWeek, 10);
-            if (!startObj || !startW || !activeTKBWeek) {
-                showToast('Vui lòng nhập đầy đủ Tuần bắt đầu và Ngày bắt đầu ở Mục 1 trước!', 'warning');
-                return;
-            }
+            saveToLocalStorage();
+            renderTKBWeekTabs();
+            renderTKBGrid();
+            renderLeavesTable();
+            recalculateAndRenderAll();
+            validatePrerequisites(false);
+            closeTKBModal();
+            showToast(`Đã lưu tiết dạy Lớp ${className} (Tuần ${activeTKBWeek})`, 'success');
+        }
 
             const offsetDays = (activeTKBWeek - startW) * 7 + (dayId - 2);
             const targetDate = new Date(startObj);
@@ -1601,6 +1604,7 @@
                     saveToLocalStorage();
                     renderTKBWeekTabs();
                     renderTKBGrid();
+                    renderLeavesTable();
                     recalculateAndRenderAll();
                     validatePrerequisites(false);
                     showToast(`Đã xóa trắng TKB Tuần ${activeTKBWeek}`, 'info');
@@ -1663,6 +1667,7 @@
             saveToLocalStorage();
             renderTKBWeekTabs();
             renderTKBGrid();
+            renderLeavesTable();
             recalculateAndRenderAll();
             validatePrerequisites(false);
             closeCopyTKBModal();
@@ -1745,6 +1750,7 @@
             saveToLocalStorage();
             renderTKBWeekTabs();
             renderTKBGrid();
+            renderLeavesTable();
             recalculateAndRenderAll();
             validatePrerequisites(false);
             closeImportTKBModal();
@@ -1858,29 +1864,24 @@
             }
         }
 
-        function getWeekAndDayInfo(dateStr) {
-            const d = parseLocalDate(dateStr);
-            const start = parseLocalDate(appState.config.startDate);
-            const end = getEndDateObj();
-            const startW = parseInt(appState.config.startWeek, 10) || 1;
+        function getAffectedClassesForLeave(item, info) {
+            if (!info || !info.valid || !info.tkbDayId) return [];
+            const weekTKB = getTKBForWeek(info.weekNum);
+            if (!weekTKB) return [];
 
-            if (!d || !start) return { valid: false, label: 'Chưa rõ' };
+            const matched = [];
+            SESSIONS.forEach(session => {
+                if (item.session !== 'ALL' && item.session !== session) return;
+                PERIODS.forEach(period => {
+                    if (item.period !== 'ALL' && String(item.period) !== String(period)) return;
+                    const cell = weekTKB[`${session}_${info.tkbDayId}_${period}`];
+                    if (cell && cell.className && cell.subject) {
+                        matched.push(`${cell.className} (${cell.subject})`);
+                    }
+                });
+            });
 
-            const jsDay = d.getDay();
-            const dayName = jsDay === 0 ? 'Chủ Nhật' : `Thứ ${jsDay + 1}`;
-            const diffDays = Math.floor((d - start) / (1000 * 60 * 60 * 24));
-            const weekNum = startW + Math.floor(diffDays / 7);
-            const inRange = end ? (d >= start && d <= end) : (d >= start);
-
-            return {
-                valid: true,
-                dateObj: d,
-                jsDay,
-                tkbDayId: jsDay === 0 ? null : jsDay + 1,
-                dayName,
-                weekNum,
-                inRange
-            };
+            return Array.from(new Set(matched));
         }
 
         function renderLeavesTable() {
@@ -1895,7 +1896,7 @@
             if (sortedLeaves.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="6" class="py-8 px-4 text-center text-slate-400">
+                        <td colspan="7" class="py-8 px-4 text-center text-slate-400">
                             <i class="fa-regular fa-calendar-check text-2xl mb-1.5 block"></i>
                             Chưa có lịch nghỉ nào được nhập.
                         </td>
@@ -1908,6 +1909,10 @@
                 const info = getWeekAndDayInfo(item.date);
                 const sessionLabel = item.session === 'ALL' ? 'Cả ngày' : `Buổi ${item.session}`;
                 const periodLabel = item.period === 'ALL' ? 'Tất cả tiết' : `Tiết ${item.period}`;
+                const affectedClasses = getAffectedClassesForLeave(item, info);
+                const affectedHTML = affectedClasses.length > 0
+                    ? `<div class="flex flex-wrap gap-1">${affectedClasses.map(label => `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-primary-50 text-primary-700 border border-primary-200">${escapeHTML(label)}</span>`).join('')}</div>`
+                    : `<span class="text-xs text-slate-400 italic">Không trùng tiết</span>`;
 
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition';
@@ -1924,6 +1929,7 @@
                             ${sessionLabel}${item.session !== 'ALL' ? ' - ' + periodLabel : ''}
                         </span>
                     </td>
+                    <td class="py-3 px-4">${affectedHTML}</td>
                     <td class="py-3 px-4 text-slate-700">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span>${escapeHTML(item.reason)}</span>
