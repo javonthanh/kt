@@ -617,18 +617,18 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Môn dạy / Phân môn <span
-                            class="text-rose-500">*</span></label>
-                    <input type="text" id="modal-tkb-subject"
-                        placeholder="Ví dụ: Tăng cường Tin học, TH-CN (Tin học)..."
-                        class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary-500 outline-none">
-                    <div id="quick-subject-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
-                </div>
-
-                <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
-                    <button type="button" id="btn-delete-tkb-cell" onclick="deleteTKBCell()"
-                        class="px-3.5 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition items-center">
-                        <i class="fa-solid fa-trash-can mr-1"></i> Xóa tiết này
-                    </button>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btn-delete-tkb-cell" onclick="deleteTKBCell()"
+                            class="px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition items-center">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Xóa tiết này
+                        </button>
+                        <button type="button" id="btn-declare-leave-from-tkb" onclick="declareLeaveFromTKBModal()"
+                            class="px-3 py-2 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition inline-flex items-center gap-1"
+                            title="Khai báo ngày nghỉ cho đúng ngày, buổi, tiết này và tự động thêm vào Mục 2">
+                            <i class="fa-solid fa-calendar-xmark"></i> Khai báo nghỉ
+                        </button>
+                    </div>
                     <div class="flex items-center gap-2 ml-auto">
                         <button type="button" onclick="closeTKBModal()"
                             class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
@@ -1544,6 +1544,40 @@
             validatePrerequisites(false);
             closeTKBModal();
             showToast(`Đã xóa tiết khỏi TKB Tuần ${activeTKBWeek}`, 'info');
+        }
+
+        function declareLeaveFromTKBModal() {
+            const session = document.getElementById('modal-tkb-session').value;
+            const dayId = parseInt(document.getElementById('modal-tkb-day').value, 10);
+            const period = String(document.getElementById('modal-tkb-period').value);
+
+            const startObj = parseLocalDate(appState.config.startDate);
+            const startW = parseInt(appState.config.startWeek, 10);
+            if (!startObj || !startW || !activeTKBWeek) {
+                showToast('Vui lòng nhập đầy đủ Tuần bắt đầu và Ngày bắt đầu ở Mục 1 trước!', 'warning');
+                return;
+            }
+
+            const offsetDays = (activeTKBWeek - startW) * 7 + (dayId - 2);
+            const targetDate = new Date(startObj);
+            targetDate.setDate(startObj.getDate() + offsetDays);
+            const isoDate = formatDateISO(targetDate);
+
+            // Đóng popup TKB và mở popup Lịch nghỉ với thông tin ngày/buổi/tiết đã điền sẵn
+            closeTKBModal();
+
+            const modal = document.getElementById('leave-modal');
+            document.getElementById('leave-modal-title').textContent = `Khai báo nghỉ: ${session} Thứ ${dayId} - Tiết ${period} (${formatDateVN(targetDate)})`;
+            document.getElementById('modal-leave-id').value = '';
+            document.getElementById('modal-leave-date').value = isoDate;
+            document.getElementById('modal-leave-session').value = session;
+            toggleLeavePeriodSelect();
+            document.getElementById('modal-leave-period').value = period;
+            document.getElementById('modal-leave-reason').value = '';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('modal-leave-reason').focus();
         }
 
         function confirmClearTKB() {
