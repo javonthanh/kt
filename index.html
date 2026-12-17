@@ -234,12 +234,58 @@
             </div>
         </section>
 
-        <!-- SECTION 2: THỜI KHÓA BIỂU CÓ HSKT (THEO TỪNG TUẦN) -->
+        <!-- SECTION 2: LỊCH NGHỈ -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-calendar-xmark text-rose-400"></i>
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">2. Lịch nghỉ (Nghỉ lễ, công
+                        tác, cá nhân...)</h2>
+                    <span id="leave-count-badge"
+                        class="text-xs bg-slate-700 text-slate-200 px-2.5 py-0.5 rounded-full font-medium">0 mục</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="autoPopulateHolidays(true)"
+                        class="px-3.5 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs"
+                        title="Tự động thêm các ngày nghỉ lễ, Tết theo quy định trong khoảng thời gian giảng dạy">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Nạp ngày nghỉ lễ quy định</span>
+                    </button>
+                    <button onclick="openLeaveModal()"
+                        class="px-3.5 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Thêm lịch nghỉ</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5">
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full border-collapse min-w-[680px] text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                                <th class="py-3 px-3 text-center font-bold w-14">STT</th>
+                                <th class="py-3 px-4 text-left font-bold w-36">Ngày nghỉ</th>
+                                <th class="py-3 px-3 text-center font-bold w-36">Thứ / Tuần</th>
+                                <th class="py-3 px-3 text-center font-bold w-36">Buổi / Tiết</th>
+                                <th class="py-3 px-4 text-left font-bold">Lý do nghỉ</th>
+                                <th class="py-3 px-3 text-center font-bold w-24">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leave-table-body" class="divide-y divide-slate-200">
+                            <!-- Rendered by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THỜI KHÓA BIỂU CÓ HSKT (THEO TỪNG TUẦN) -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-table-cells text-primary-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">2. Thời khóa biểu có HSKT
+                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">3. Thời khóa biểu có HSKT
                         <span class="text-rose-400">*</span>
                     </h2>
                     <span id="tkb-weekly-count"
@@ -249,7 +295,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button id="btn-toggle-lock" onclick="toggleEditLock()"
                         class="px-3 py-1.5 text-xs font-semibold text-amber-200 bg-amber-900/60 hover:bg-amber-800 border border-amber-600/60 rounded-lg transition flex items-center gap-1.5"
-                        title="Khóa hoặc mở khóa chỉnh sửa Thời khóa biểu (Mục 2)">
+                        title="Khóa hoặc mở khóa chỉnh sửa Thời khóa biểu (Mục 3)">
                         <i id="lock-icon" class="fa-solid fa-lock-open"></i>
                         <span id="lock-text">Khóa TKB</span>
                     </button>
@@ -293,8 +339,7 @@
                 <p class="text-xs text-slate-500 flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-info text-primary-500"></i>
                     Nhấn trực tiếp vào từng ô tiết học để nhập hoặc chỉnh sửa <strong>Tên lớp</strong> và <strong>Môn
-                        học có HSKT</strong>. Khi nhấn <strong>Khóa chỉnh sửa</strong>, bảng sẽ tự động thu gọn các dòng
-                    tiết trống.
+                        học có HSKT</strong>. Các tiết trùng ngày nghỉ ở Mục 2 sẽ tự động <strong>đổi màu đỏ nhạt</strong> kèm ghi chú lý do nghỉ.
                 </p>
 
                 <div class="overflow-x-auto rounded-xl border border-slate-300">
@@ -324,52 +369,7 @@
             </div>
         </section>
 
-        <!-- SECTION 3: LỊCH NGHỈ -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-calendar-xmark text-rose-400"></i>
-                    <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">3. Lịch nghỉ (Nghỉ lễ, công
-                        tác, cá nhân...)</h2>
-                    <span id="leave-count-badge"
-                        class="text-xs bg-slate-700 text-slate-200 px-2.5 py-0.5 rounded-full font-medium">0 mục</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="autoPopulateHolidays(true)"
-                        class="px-3.5 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs"
-                        title="Tự động thêm các ngày nghỉ lễ, Tết theo quy định trong khoảng thời gian giảng dạy">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        <span>Nạp ngày nghỉ lễ quy định</span>
-                    </button>
-                    <button onclick="openLeaveModal()"
-                        class="px-3.5 py-1.5 text-xs font-semibold bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Thêm lịch nghỉ</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-5">
-                <div class="overflow-x-auto rounded-xl border border-slate-200">
-                    <table class="w-full border-collapse min-w-[680px] text-sm">
-                        <thead>
-                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
-                                <th class="py-3 px-3 text-center font-bold w-14">STT</th>
-                                <th class="py-3 px-4 text-left font-bold w-36">Ngày nghỉ</th>
-                                <th class="py-3 px-3 text-center font-bold w-36">Thứ / Tuần</th>
-                                <th class="py-3 px-3 text-center font-bold w-36">Buổi / Tiết</th>
-                                <th class="py-3 px-4 text-left font-bold">Lý do nghỉ</th>
-                                <th class="py-3 px-3 text-center font-bold w-24">Thao tác</th>
-                            </tr>
-                        </thead>
-                        <tbody id="leave-table-body" class="divide-y divide-slate-200">
-                            <!-- Rendered by JavaScript -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
+        <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 3 -->
         <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 2 -->
         <div id="validation-banner"
             class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
@@ -1365,27 +1365,67 @@
                         const entry = currentTKB[key];
                         if (entry) weeklyCount++;
 
+                        // Tính ngày ISO tương ứng với cột Thứ và Tuần đang xem để đối chiếu Lịch nghỉ (Mục 2)
+                        let cellIsoDate = null;
+                        if (startObj && startW && activeTKBWeek) {
+                            const offsetDays = (activeTKBWeek - startW) * 7 + (day.id - 2);
+                            const dayDate = new Date(startObj);
+                            dayDate.setDate(startObj.getDate() + offsetDays);
+                            cellIsoDate = formatDateISO(dayDate);
+                        }
+
+                        const matchedLeave = cellIsoDate
+                            ? appState.leaves.find(lv => {
+                                if (lv.date !== cellIsoDate) return false;
+                                const matchSession = (lv.session === 'ALL') || (lv.session === session);
+                                const matchPeriod = (lv.period === 'ALL') || (String(lv.period) === String(period));
+                                return matchSession && matchPeriod;
+                            })
+                            : null;
+
                         const td = document.createElement('td');
                         td.className = `${isEditLocked ? 'p-1' : 'p-1.5'} ${dIdx < DAYS_OF_WEEK.length - 1 ? 'border-r border-slate-200' : ''} align-top`;
 
                         if (entry) {
+                            const btnColors = matchedLeave
+                                ? 'bg-rose-50 border-rose-300 hover:border-rose-400'
+                                : 'bg-primary-50 border-primary-200 hover:border-primary-400';
+                            const titleColor = matchedLeave ? 'text-rose-800' : 'text-primary-800';
+                            const iconColor = matchedLeave ? 'text-rose-400' : 'text-primary-400';
+                            const leaveNoteHTML = matchedLeave
+                                ? `<div class="mt-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-medium leading-tight flex items-start gap-1">
+                                        <i class="fa-solid fa-calendar-xmark mt-0.5 shrink-0"></i>
+                                        <span class="line-clamp-2">Nghỉ: ${escapeHTML(matchedLeave.reason)}</span>
+                                   </div>`
+                                : '';
+
                             td.innerHTML = `
                                 <button type="button" onclick="openTKBModal('${session}', ${day.id}, ${period})"
-                                    class="tkb-cell w-full text-left ${isEditLocked ? 'p-1.5' : 'p-2'} rounded-lg bg-primary-50 border border-primary-200 hover:border-primary-400 group">
-                                    <div class="font-bold text-primary-800 text-xs flex items-center justify-between">
+                                    class="tkb-cell w-full text-left ${isEditLocked ? 'p-1.5' : 'p-2'} rounded-lg border group ${btnColors}">
+                                    <div class="font-bold ${titleColor} text-xs flex items-center justify-between">
                                         <span>Lớp ${escapeHTML(entry.className)}</span>
-                                        ${!isEditLocked ? '<i class="fa-solid fa-pen text-[10px] text-primary-400 opacity-0 group-hover:opacity-100 transition"></i>' : ''}
+                                        ${!isEditLocked ? `<i class="fa-solid fa-pen text-[10px] ${iconColor} opacity-0 group-hover:opacity-100 transition"></i>` : ''}
                                     </div>
                                     <div class="text-[11px] text-slate-600 mt-0.5 line-clamp-2 leading-tight">${escapeHTML(entry.subject)}</div>
+                                    ${leaveNoteHTML}
                                 </button>
                             `;
                         } else if (!isEditLocked) {
-                            td.innerHTML = `
-                                <button type="button" onclick="openTKBModal('${session}', ${day.id}, ${period})"
-                                    class="w-full h-11 rounded-lg border border-dashed border-transparent hover:border-slate-300 hover:bg-slate-50 text-slate-300 hover:text-slate-500 flex items-center justify-center transition">
-                                    <i class="fa-solid fa-plus text-xs"></i>
-                                </button>
-                            `;
+                            if (matchedLeave) {
+                                td.innerHTML = `
+                                    <button type="button" onclick="openTKBModal('${session}', ${day.id}, ${period})"
+                                        class="w-full min-h-[44px] p-1 rounded-lg border border-dashed border-rose-300 bg-rose-50/70 hover:bg-rose-100/70 text-rose-600 flex flex-col items-center justify-center transition text-center">
+                                        <span class="text-[10px] font-semibold line-clamp-2 leading-tight"><i class="fa-solid fa-calendar-xmark mr-0.5"></i> ${escapeHTML(matchedLeave.reason)}</span>
+                                    </button>
+                                `;
+                            } else {
+                                td.innerHTML = `
+                                    <button type="button" onclick="openTKBModal('${session}', ${day.id}, ${period})"
+                                        class="w-full h-11 rounded-lg border border-dashed border-transparent hover:border-slate-300 hover:bg-slate-50 text-slate-300 hover:text-slate-500 flex items-center justify-center transition">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                `;
+                            }
                         }
                         tr.appendChild(td);
                     });
@@ -1767,6 +1807,7 @@
             if (isManualTrigger) {
                 saveToLocalStorage();
                 renderLeavesTable();
+                renderTKBGrid();
                 recalculateAndRenderAll();
                 if (addedCount > 0) {
                     showToast(`Đã tự động bổ sung ${addedCount} ngày nghỉ lễ, Tết theo quy định!`, 'success');
@@ -1938,6 +1979,7 @@
 
             saveToLocalStorage();
             renderLeavesTable();
+            renderTKBGrid();
             recalculateAndRenderAll();
             closeLeaveModal();
             showToast('Đã lưu lịch nghỉ và cập nhật số liệu!', 'success');
@@ -1947,6 +1989,7 @@
             appState.leaves = appState.leaves.filter(l => l.id !== id);
             saveToLocalStorage();
             renderLeavesTable();
+            renderTKBGrid();
             recalculateAndRenderAll();
             showToast('Đã xóa lịch nghỉ', 'info');
         }
