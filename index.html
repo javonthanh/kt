@@ -1568,6 +1568,19 @@
             showToast(`Đã lưu tiết dạy Lớp ${className} (Tuần ${activeTKBWeek})`, 'success');
         }
 
+        function deleteTKBCell() {
+        function declareLeaveFromTKBModal() {
+            const session = document.getElementById('modal-tkb-session').value;
+            const dayId = parseInt(document.getElementById('modal-tkb-day').value, 10);
+            const period = document.getElementById('modal-tkb-period').value;
+
+            const startObj = parseLocalDate(appState.config.startDate);
+            const startW = parseInt(appState.config.startWeek, 10);
+            if (!startObj || !startW || !activeTKBWeek) {
+                showToast('Vui lòng nhập đầy đủ Ngày bắt đầu và Tuần bắt đầu ở Mục 1 trước!', 'warning');
+                return;
+            }
+
             const offsetDays = (activeTKBWeek - startW) * 7 + (dayId - 2);
             const targetDate = new Date(startObj);
             targetDate.setDate(startObj.getDate() + offsetDays);
@@ -1838,30 +1851,30 @@
             let addedCount = 0;
             validHolidays.forEach(h => {
                 const exists = appState.leaves.some(lv => lv.date === h.date);
-                if (!exists) {
-                    appState.leaves.push({
-                        id: 'lv_hol_' + h.date + '_' + Math.random().toString(36).slice(2, 5),
-                        date: h.date,
-                        session: 'ALL',
-                        period: 'ALL',
-                        reason: h.reason,
-                        isAutoHoliday: true
-                    });
-                    addedCount++;
-                }
-            });
+        function getWeekAndDayInfo(dateStr) {
+            const d = parseLocalDate(dateStr);
+            const start = parseLocalDate(appState.config.startDate);
+            const end = getEndDateObj();
+            const startW = parseInt(appState.config.startWeek, 10) || 1;
 
-            if (isManualTrigger) {
-                saveToLocalStorage();
-                renderLeavesTable();
-                renderTKBGrid();
-                recalculateAndRenderAll();
-                if (addedCount > 0) {
-                    showToast(`Đã tự động bổ sung ${addedCount} ngày nghỉ lễ, Tết theo quy định!`, 'success');
-                } else {
-                    showToast('Tất cả ngày nghỉ lễ quy định trong khoảng thời gian này đã có sẵn trong danh sách!', 'info');
-                }
-            }
+            if (!d || !start) return { valid: false, label: 'Chưa rõ' };
+
+            const jsDay = d.getDay(); // 0 = CN, 1 = T2 ... 6 = T7
+            const dayName = jsDay === 0 ? 'Chủ Nhật' : `Thứ ${jsDay + 1}`;
+
+            const diffDays = Math.floor((d - start) / (1000 * 60 * 60 * 24));
+            const weekNum = startW + Math.floor(diffDays / 7);
+            const inRange = end ? (d >= start && d <= end) : (d >= start);
+
+            return {
+                valid: true,
+                dateObj: d,
+                jsDay,
+                tkbDayId: jsDay === 0 ? null : jsDay + 1,
+                dayName,
+                weekNum,
+                inRange
+            };
         }
 
         function getAffectedClassesForLeave(item, info) {
