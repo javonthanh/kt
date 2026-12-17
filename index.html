@@ -1556,20 +1556,6 @@
         }
 
         function declareLeaveFromTKBModal() {
-            appState.weeklyTkb[activeTKBWeek][key] = { className, subject };
-
-            saveToLocalStorage();
-            renderTKBWeekTabs();
-            renderTKBGrid();
-            renderLeavesTable();
-            recalculateAndRenderAll();
-            validatePrerequisites(false);
-            closeTKBModal();
-            showToast(`Đã lưu tiết dạy Lớp ${className} (Tuần ${activeTKBWeek})`, 'success');
-        }
-
-        function deleteTKBCell() {
-        function declareLeaveFromTKBModal() {
             const session = document.getElementById('modal-tkb-session').value;
             const dayId = parseInt(document.getElementById('modal-tkb-day').value, 10);
             const period = document.getElementById('modal-tkb-period').value;
@@ -1582,24 +1568,16 @@
             }
 
             const offsetDays = (activeTKBWeek - startW) * 7 + (dayId - 2);
-            const targetDate = new Date(startObj);
-            targetDate.setDate(startObj.getDate() + offsetDays);
-            const isoDate = formatDateISO(targetDate);
+            const cellDate = new Date(startObj);
+            cellDate.setDate(startObj.getDate() + offsetDays);
+            const isoDate = formatDateISO(cellDate);
 
-            // Đóng popup TKB và mở popup Lịch nghỉ với thông tin ngày/buổi/tiết đã điền sẵn
             closeTKBModal();
-
-            const modal = document.getElementById('leave-modal');
-            document.getElementById('leave-modal-title').textContent = `Khai báo nghỉ: ${session} Thứ ${dayId} - Tiết ${period} (${formatDateVN(targetDate)})`;
-            document.getElementById('modal-leave-id').value = '';
+            openLeaveModal();
             document.getElementById('modal-leave-date').value = isoDate;
             document.getElementById('modal-leave-session').value = session;
             toggleLeavePeriodSelect();
-            document.getElementById('modal-leave-period').value = period;
-            document.getElementById('modal-leave-reason').value = '';
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            document.getElementById('modal-leave-period').value = String(period);
             document.getElementById('modal-leave-reason').focus();
         }
 
@@ -1851,6 +1829,32 @@
             let addedCount = 0;
             validHolidays.forEach(h => {
                 const exists = appState.leaves.some(lv => lv.date === h.date);
+                if (!exists) {
+                    appState.leaves.push({
+                        id: 'lv_hol_' + h.date + '_' + Math.random().toString(36).slice(2, 5),
+                        date: h.date,
+                        session: 'ALL',
+                        period: 'ALL',
+                        reason: h.reason,
+                        isAutoHoliday: true
+                    });
+                    addedCount++;
+                }
+            });
+
+            if (isManualTrigger) {
+                saveToLocalStorage();
+                renderLeavesTable();
+                renderTKBGrid();
+                recalculateAndRenderAll();
+                if (addedCount > 0) {
+                    showToast(`Đã tự động bổ sung ${addedCount} ngày nghỉ lễ, Tết theo quy định!`, 'success');
+                } else {
+                    showToast('Tất cả ngày nghỉ lễ quy định trong khoảng thời gian này đã có sẵn trong danh sách!', 'info');
+                }
+            }
+        }
+
         function getWeekAndDayInfo(dateStr) {
             const d = parseLocalDate(dateStr);
             const start = parseLocalDate(appState.config.startDate);
