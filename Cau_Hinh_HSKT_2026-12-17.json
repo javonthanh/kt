@@ -1,0 +1,579 @@
+{
+  "config": {
+    "department": "Tin học; Công nghệ",
+    "endDate": "2027-01-10",
+    "endWeek": 18,
+    "location": "Hương Trà",
+    "schoolName": "Trường TH - THCS Chu Văn An",
+    "startDate": "2026-09-07",
+    "startWeek": 1,
+    "teacherName": "Trương Tấn Thanh 2"
+  },
+  "leaves": [
+    {
+      "date": "2026-11-24",
+      "id": "lv_hol_2026-11-24_510",
+      "isAutoHoliday": true,
+      "period": "ALL",
+      "reason": "Ngày Văn hóa Việt Nam",
+      "session": "ALL"
+    },
+    {
+      "date": "2027-01-01",
+      "id": "lv_hol_2027-01-01_j6s",
+      "isAutoHoliday": true,
+      "period": "ALL",
+      "reason": "Nghỉ Tết Dương lịch",
+      "session": "ALL"
+    },
+    {
+      "date": "2026-11-02",
+      "id": "lv_1797483489255_8xnk",
+      "period": "4",
+      "reason": "Dẫn học sinh đi thi Robotics",
+      "session": "Sáng"
+    }
+  ],
+  "weeklyTkb": {
+    "1": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "10": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "11": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "12": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "13": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "14": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "15": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "16": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "17": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "18": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "2": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "3": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "4": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "5": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "6": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "7": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "8": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    },
+    "9": {
+      "Chiều_2_1": {
+        "className": "3/2",
+        "subject": "Tin học"
+      },
+      "Chiều_2_3": {
+        "className": "3/3",
+        "subject": "Tin học"
+      },
+      "Chiều_3_3": {
+        "className": "3/4",
+        "subject": "Tin học"
+      },
+      "Sáng_2_4": {
+        "className": "1/1",
+        "subject": "Tăng cường Tin học"
+      },
+      "Sáng_3_1": {
+        "className": "3/5",
+        "subject": "Tin học"
+      },
+      "Sáng_3_2": {
+        "className": "3/2",
+        "subject": "Công nghệ"
+      },
+      "Sáng_4_2": {
+        "className": "3/5",
+        "subject": "Công nghệ"
+      }
+    }
+  }
+}
