@@ -135,19 +135,26 @@
 
         <!-- SECTION 1: THÔNG TIN CẤU HÌNH CHUNG -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
                     <i class="fa-solid fa-sliders text-primary-400"></i>
                     <h2 class="font-semibold text-sm sm:text-base tracking-wide uppercase">1. Nhập thông tin lịch giảng
                         dạy lớp có HSKT <span class="text-rose-400">*</span></h2>
                 </div>
-                <span id="save-status-badge"
-                    class="text-xs bg-slate-700 text-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <i class="fa-solid fa-check"></i> Đã lưu
-                </span>
+                <div class="flex items-center gap-2">
+                    <span id="save-status-badge"
+                        class="text-xs bg-slate-700 text-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <i class="fa-solid fa-check"></i> Đã lưu
+                    </span>
+                    <button type="button" onclick="toggleSection('section-1-body')"
+                        class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 flex items-center justify-center transition"
+                        title="Thu gọn / Mở rộng Mục 1">
+                        <i id="icon-section-1-body" class="fa-solid fa-chevron-up text-xs transition-transform"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+            <div id="section-1-body" class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
                 <!-- Đơn vị -->
                 <div class="lg:col-span-4">
                     <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Đơn vị <span
@@ -262,10 +269,15 @@
                         <i class="fa-solid fa-plus"></i>
                         <span>Thêm lịch nghỉ</span>
                     </button>
+                    <button type="button" onclick="toggleSection('section-2-body')"
+                        class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 flex items-center justify-center transition"
+                        title="Thu gọn / Mở rộng Mục 2">
+                        <i id="icon-section-2-body" class="fa-solid fa-chevron-up text-xs transition-transform"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="p-4 sm:p-5">
+            <div id="section-2-body" class="p-4 sm:p-5">
                 <div class="overflow-x-auto rounded-xl border border-slate-200">
                     <table class="w-full border-collapse min-w-[680px] text-sm">
                         <thead>
@@ -321,10 +333,15 @@
                         <i class="fa-solid fa-trash-can"></i>
                         <span>Xóa trắng TKB tuần</span>
                     </button>
+                    <button type="button" onclick="toggleSection('section-3-body')"
+                        class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 flex items-center justify-center transition"
+                        title="Thu gọn / Mở rộng Mục 3">
+                        <i id="icon-section-3-body" class="fa-solid fa-chevron-up text-xs transition-transform"></i>
+                    </button>
                 </div>
             </div>
 
-            <div class="p-4 sm:p-5 space-y-3">
+            <div id="section-3-body" class="p-4 sm:p-5 space-y-3">
                 <!-- Thanh chọn tuần TKB dạng badge nhỏ -->
                 <div id="tkb-week-tabs-wrapper"
                     class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
@@ -382,7 +399,6 @@
             </div>
         </section>
 
-        <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 3 -->
         <!-- BANNER CẢNH BÁO RÀNG BUỘC MỤC 1 & MỤC 2 -->
         <div id="validation-banner"
             class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
@@ -418,6 +434,30 @@
                         class="bg-emerald-950/80 text-emerald-200 border border-emerald-700/50 px-3 py-1 rounded-full">
                         Thực dạy: <strong id="stat-total-actual" class="text-emerald-300">0</strong> tiết
                     </span>
+                </div>
+            </div>
+
+            <!-- KHUNG NGANG TỔNG QUAN THEO TỪNG THÁNG & TỪNG THỨ -->
+            <div id="monthly-overview-panel"
+                class="bg-gradient-to-br from-indigo-50 via-blue-50/60 to-white border-b border-indigo-200 p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                            <i class="fa-solid fa-chart-column text-sm"></i>
+                        </span>
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-bold text-indigo-950 uppercase tracking-wide">
+                                Tổng quan theo từng tháng & từng thứ
+                            </h3>
+                            <p id="overview-range-subtitle" class="text-[11px] sm:text-xs text-indigo-700 font-medium">
+                                Đang chờ cấu hình tuần bắt đầu và kết thúc...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div id="monthly-overview-grid" class="flex flex-nowrap gap-3 overflow-x-auto pb-2 snap-x">
+                    <!-- Rendered dynamically by JavaScript -->
                 </div>
             </div>
 
@@ -916,6 +956,50 @@
         </div>
     </div>
 
+    <!-- MODAL 6: HƯỚNG DẪN SAO CHÉP TKB KHI CLICK BADGE TUẦN TRỐNG -->
+    <div id="tkb-copy-guide-modal"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-amber-600 text-white px-5 py-3.5 flex items-center justify-between">
+                <h3 class="font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Hướng dẫn nhanh: Sao chép TKB</span>
+                </h3>
+                <button type="button" onclick="closeCopyGuideModal()" class="text-amber-100 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p id="copy-guide-message"></p>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-1.5 text-xs text-amber-900">
+                    <div class="font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info"></i> Cách sao chép TKB nhanh sang nhiều tuần:
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1">
+                        <li>Quay lại tuần đã nhập đầy đủ TKB (ví dụ <strong>Tuần <span id="copy-guide-source-week">1</span></strong>).</li>
+                        <li>Nhấn nút <strong>"Sao chép TKB tuần này sang tuần khác"</strong> trên thanh tiêu đề Mục 3.</li>
+                        <li>Tích chọn các tuần muốn áp dụng và nhấn <strong>"Sao chép ngay"</strong>.</li>
+                    </ol>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-500 pt-1 cursor-pointer">
+                    <input type="checkbox" id="copy-guide-dont-show" class="rounded text-amber-600 focus:ring-amber-500">
+                    <span>Không hiện lại hướng dẫn này trong phiên làm việc</span>
+                </label>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button type="button" onclick="closeCopyGuideModal()"
+                    class="px-3.5 py-2 text-xs font-semibold text-slate-600 bg-slate-200 hover:bg-slate-300 rounded-xl transition">
+                    Để sau
+                </button>
+                <button type="button" id="btn-copy-guide-go-source" onclick="goToSourceWeekAndOpenCopy()"
+                    class="px-3.5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Mở sao chép ngay</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- APPLICATION LOGIC                                                     -->
     <!-- ===================================================================== -->
@@ -955,6 +1039,8 @@
         let cachedStats = null;
         let activeTKBWeek = null;
         let isEditLocked = false;
+        let suppressCopyGuideModal = false;
+        let copyGuideSourceWeek = null;
 
         // --- INITIALIZATION ---
         window.addEventListener('DOMContentLoaded', () => {
@@ -968,24 +1054,26 @@
             validatePrerequisites(false);
         });
 
-        // --- EDIT LOCK ---
-        function toggleEditLock() {
-            isEditLocked = !isEditLocked;
-            updateLockUI();
-            if (isEditLocked) {
-                showToast('Đã khóa chỉnh sửa! TKB đã được thu gọn chỉ hiện các dòng có tiết.', 'info');
-            } else {
-                showToast('Đã mở khóa chỉnh sửa dữ liệu!', 'success');
+        // --- TOGGLE COLLAPSE SECTIONS ---
+        function toggleSection(bodyId) {
+            const body = document.getElementById(bodyId);
+            const icon = document.getElementById('icon-' + bodyId);
+            if (!body) return;
+            const isHidden = body.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('fa-chevron-up', !isHidden);
+                icon.classList.toggle('fa-chevron-down', isHidden);
             }
         }
-        // --- EDIT LOCK (Chỉ áp dụng cho Mục 2: Thời khóa biểu) ---
+
+        // --- EDIT LOCK (Chỉ áp dụng cho Mục 3: Thời khóa biểu) ---
         function toggleEditLock() {
             isEditLocked = !isEditLocked;
             updateLockUI();
             if (isEditLocked) {
-                showToast('Đã khóa chỉnh sửa TKB (Mục 2)! TKB đã được thu gọn chỉ hiện các dòng có tiết.', 'info');
+                showToast('Đã khóa chỉnh sửa TKB (Mục 3)! TKB đã được thu gọn chỉ hiện các dòng có tiết.', 'info');
             } else {
-                showToast('Đã mở khóa chỉnh sửa TKB (Mục 2)!', 'success');
+                showToast('Đã mở khóa chỉnh sửa TKB (Mục 3)!', 'success');
             }
         }
 
@@ -1011,7 +1099,7 @@
         function ensureUnlocked(notify = true) {
             if (isEditLocked) {
                 if (notify) {
-                    showToast('Thời khóa biểu (Mục 2) đang bị khóa chỉnh sửa! Nhấn nút "Mở khóa" trên thanh công cụ để thay đổi.', 'warning');
+                    showToast('Thời khóa biểu (Mục 3) đang bị khóa chỉnh sửa! Nhấn nút "Mở khóa" trên thanh công cụ để thay đổi.', 'warning');
                 }
                 return false;
             }
@@ -1140,7 +1228,7 @@
             }
 
             if (countTotalTKBSessions() === 0) {
-                issues.push('Mục 2: Chưa nhập tiết dạy nào vào Thời khóa biểu có HSKT.');
+                issues.push('Mục 3: Chưa nhập tiết dạy nào vào Thời khóa biểu có HSKT.');
             }
 
             return issues;
@@ -1276,7 +1364,7 @@
             if (el) el.textContent = `${totalWeeks} tuần`;
         }
 
-        // --- SECTION 2: TKB WEEK TABS (BADGES) ---
+        // --- SECTION 3: TKB WEEK TABS (BADGES) ---
         function doesWeekHaveLeave(weekNum) {
             const startObj = parseLocalDate(appState.config.startDate);
             const startW = parseInt(appState.config.startWeek, 10);
@@ -1364,12 +1452,73 @@
         }
 
         function switchTKBWeek(weekNum) {
-            activeTKBWeek = parseInt(weekNum, 10);
+            const targetWeek = parseInt(weekNum, 10);
+            const prevWeek = activeTKBWeek;
+            activeTKBWeek = targetWeek;
             renderTKBWeekTabs();
             renderTKBGrid();
+
+            // Hiện popup hướng dẫn sao chép TKB nếu tuần vừa chọn chưa có tiết nào
+            // và trước đó đã có một tuần khác có dữ liệu TKB
+            if (!suppressCopyGuideModal && targetWeek !== prevWeek) {
+                const targetCount = Object.keys(getTKBForWeek(targetWeek)).length;
+                if (targetCount === 0) {
+                    const weeks = getWeekNumbersList();
+                    let sourceWeek = null;
+                    if (prevWeek && Object.keys(getTKBForWeek(prevWeek)).length > 0) {
+                        sourceWeek = prevWeek;
+                    } else {
+                        sourceWeek = weeks.find(w => w !== targetWeek && Object.keys(getTKBForWeek(w)).length > 0) || null;
+                    }
+                    if (sourceWeek) {
+                        openCopyGuideModal(sourceWeek, targetWeek);
+                    }
+                }
+            }
         }
 
-        // --- SECTION 2: TKB GRID RENDERING & EDITING ---
+        function openCopyGuideModal(sourceWeek, targetWeek) {
+            copyGuideSourceWeek = sourceWeek;
+            const msgEl = document.getElementById('copy-guide-message');
+            const srcSpan = document.getElementById('copy-guide-source-week');
+            const dontShow = document.getElementById('copy-guide-dont-show');
+            if (msgEl) {
+                msgEl.innerHTML = `<strong>Tuần ${targetWeek}</strong> hiện chưa có tiết dạy nào. Bạn có muốn sao chép nhanh thời khóa biểu từ <strong>Tuần ${sourceWeek}</strong> sang không?`;
+            }
+            if (srcSpan) srcSpan.textContent = sourceWeek;
+            if (dontShow) dontShow.checked = false;
+
+            const modal = document.getElementById('tkb-copy-guide-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeCopyGuideModal() {
+            const dontShow = document.getElementById('copy-guide-dont-show');
+            if (dontShow && dontShow.checked) {
+                suppressCopyGuideModal = true;
+            }
+            const modal = document.getElementById('tkb-copy-guide-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function goToSourceWeekAndOpenCopy() {
+            const src = copyGuideSourceWeek;
+            closeCopyGuideModal();
+            if (src) {
+                activeTKBWeek = src;
+                renderTKBWeekTabs();
+                renderTKBGrid();
+                openCopyTKBModal();
+            }
+        }
+
+        // --- SECTION 3: TKB GRID RENDERING & EDITING ---
         function renderTKBGrid() {
             const tbody = document.getElementById('tkb-table-body');
             if (!tbody) return;
@@ -1809,7 +1958,7 @@
             showToast(`Đã import thành công ${count} tiết vào TKB Tuần ${activeTKBWeek}!`, 'success');
         }
 
-        // --- SECTION 3: LEAVES MANAGEMENT & VIETNAMESE HOLIDAYS AUTO-DETECTION ---
+        // --- SECTION 2: LEAVES MANAGEMENT & VIETNAMESE HOLIDAYS AUTO-DETECTION ---
         const LUNAR_HOLIDAYS_TABLE = {
             2023: { tetM1: '2023-01-22', hungKings: '2023-04-29' },
             2024: { tetM1: '2024-02-10', hungKings: '2024-04-18' },
@@ -2122,6 +2271,13 @@
             showToast('Đã xóa lịch nghỉ', 'info');
         }
 
+        // --- SORT HELPER: Sắp xếp theo Lớp (tự nhiên) rồi đến Môn ---
+        function compareByClassThenSubject(a, b) {
+            const cmpClass = String(a.className || '').localeCompare(String(b.className || ''), 'vi', { numeric: true, sensitivity: 'base' });
+            if (cmpClass !== 0) return cmpClass;
+            return String(a.subject || '').localeCompare(String(b.subject || ''), 'vi', { numeric: true, sensitivity: 'base' });
+        }
+
         // --- SECTION 4: CORE CALCULATION ENGINE ---
         function computeStatistics() {
             const start = parseLocalDate(appState.config.startDate);
@@ -2166,9 +2322,25 @@
                                 yearNum,
                                 monthNum,
                                 label: `Tháng ${monthNum}/${yearNum}`,
+                                startDateObj: new Date(cursor),
+                                endDateObj: new Date(cursor),
+                                totalPlanned: 0,
+                                totalDeducted: 0,
+                                totalActual: 0,
+                                dayStats: {
+                                    2: { label: 'Thứ 2', dayCount: 0, planned: 0, deducted: 0, actual: 0 },
+                                    3: { label: 'Thứ 3', dayCount: 0, planned: 0, deducted: 0, actual: 0 },
+                                    4: { label: 'Thứ 4', dayCount: 0, planned: 0, deducted: 0, actual: 0 },
+                                    5: { label: 'Thứ 5', dayCount: 0, planned: 0, deducted: 0, actual: 0 },
+                                    6: { label: 'Thứ 6', dayCount: 0, planned: 0, deducted: 0, actual: 0 },
+                                    7: { label: 'Thứ 7', dayCount: 0, planned: 0, deducted: 0, actual: 0 }
+                                },
                                 groups: new Map()
                             };
+                        } else {
+                            monthlyMap[monthKey].endDateObj = new Date(cursor);
                         }
+                        monthlyMap[monthKey].dayStats[tkbDayId].dayCount += 1;
 
                         const dayLeaves = leavesByDate[isoDate] || [];
 
@@ -2202,9 +2374,13 @@
 
                                 const overallGroup = groupMap.get(gKey);
                                 const monthGroup = monthlyMap[monthKey].groups.get(gKey);
+                                const mObj = monthlyMap[monthKey];
+                                const dStat = mObj.dayStats[tkbDayId];
 
                                 overallGroup.plannedTotal += 1;
                                 monthGroup.planned += 1;
+                                mObj.totalPlanned += 1;
+                                dStat.planned += 1;
                                 totalPlanned += 1;
 
                                 const matchedLeave = dayLeaves.find(lv => {
@@ -2216,6 +2392,8 @@
                                 if (matchedLeave) {
                                     overallGroup.deductedTotal += 1;
                                     monthGroup.deducted += 1;
+                                    mObj.totalDeducted += 1;
+                                    dStat.deducted += 1;
                                     totalDeducted += 1;
 
                                     const noteKey = `${vnDate}|||${matchedLeave.reason}`;
@@ -2242,6 +2420,8 @@
                                 } else {
                                     overallGroup.actualTotal += 1;
                                     monthGroup.actual += 1;
+                                    mObj.totalActual += 1;
+                                    dStat.actual += 1;
                                     totalActual += 1;
                                 }
                             });
@@ -2251,10 +2431,20 @@
                 }
             }
 
-            const groups = Array.from(groupMap.values()).map(g => ({
-                ...g,
-                weeklyAvg: (g.plannedTotal / totalWeeksCount).toFixed(1).replace(/\.0$/, '')
-            }));
+            const groups = Array.from(groupMap.values())
+                .sort(compareByClassThenSubject)
+                .map(g => ({
+                    ...g,
+                    weeklyAvg: (g.plannedTotal / totalWeeksCount).toFixed(1).replace(/\.0$/, '')
+                }));
+
+            allDeductions.sort((a, b) => {
+                const cmp = compareByClassThenSubject(a, b);
+                if (cmp !== 0) return cmp;
+                const dCmp = a.isoDate.localeCompare(b.isoDate);
+                if (dCmp !== 0) return dCmp;
+                return a.period - b.period;
+            });
 
             return {
                 groups,
@@ -2278,6 +2468,83 @@
             return items.map(n => `Nghỉ ${n.count} tiết: nghỉ ngày ${formatVNShortDate(n.vnDate)} (${n.reason})`).join('; ');
         }
 
+        function renderMonthlyOverview() {
+            const grid = document.getElementById('monthly-overview-grid');
+            const subtitle = document.getElementById('overview-range-subtitle');
+            if (!grid || !subtitle || !cachedStats) return;
+
+            const startW = appState.config.startWeek || '...';
+            const endW = appState.config.endWeek || '...';
+            const startDateStr = formatDateVN(parseLocalDate(appState.config.startDate));
+            const endDateStr = formatDateVN(getEndDateObj());
+
+            subtitle.textContent = `Từ Tuần ${startW} (${startDateStr}) đến Tuần ${endW} (${endDateStr})`;
+
+            const monthKeys = Object.keys(cachedStats.monthlyMap).sort();
+            if (monthKeys.length === 0) {
+                grid.innerHTML = `
+                    <div class="w-full bg-white/80 border border-dashed border-indigo-200 rounded-xl p-4 text-center text-xs text-slate-500">
+                        Chưa có dữ liệu. Vui lòng nhập thông tin lịch giảng dạy ở Mục 1 và Thời khóa biểu ở Mục 3.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = monthKeys.map(mKey => {
+                const m = cachedStats.monthlyMap[mKey];
+                const dStart = formatDateVN(m.startDateObj);
+                const dEnd = formatDateVN(m.endDateObj);
+
+                const dayRowsHTML = [2, 3, 4, 5, 6, 7].map(dayId => {
+                    const ds = m.dayStats[dayId];
+                    if (!ds || ds.dayCount === 0) return '';
+                    const deductedBadge = ds.deducted > 0
+                        ? `<span class="text-rose-600 font-bold ml-1">(-${ds.deducted})</span>`
+                        : '';
+                    return `
+                        <div class="flex items-center justify-between py-1 px-2 rounded-lg text-xs ${ds.planned > 0 ? 'bg-white border border-indigo-100/80' : 'text-slate-400'}">
+                            <div class="font-medium">
+                                <span class="${ds.planned > 0 ? 'text-slate-800 font-semibold' : 'text-slate-400'}">${ds.label}:</span>
+                                <span class="text-[11px] text-slate-500 ml-1">${ds.dayCount} ngày</span>
+                            </div>
+                            <div class="text-right">
+                                ${ds.planned > 0
+                                    ? `<span class="font-bold text-indigo-700">${ds.actual}</span><span class="text-[11px] text-slate-500">/${ds.planned} tiết</span>${deductedBadge}`
+                                    : `<span class="text-[11px]">0/0 tiết</span>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-white rounded-xl border border-indigo-200 shadow-xs overflow-hidden flex flex-col shrink-0 w-[265px] sm:w-[280px] snap-start">
+                        <div class="bg-indigo-600 text-white px-3.5 py-2 flex items-center justify-between">
+                            <div>
+                                <div class="font-bold text-xs sm:text-sm">${m.label}</div>
+                                <div class="text-[10px] text-indigo-100">${dStart} → ${dEnd}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">
+                                    ${m.totalActual}/${m.totalPlanned} tiết
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2.5 space-y-1 flex-1 bg-slate-50/50">
+                            ${dayRowsHTML}
+                        </div>
+                        <div class="px-3.5 py-2 bg-indigo-50/70 border-t border-indigo-100 flex items-center justify-between text-xs">
+                            <span class="text-indigo-900 font-semibold">Thực dạy / Dự kiến:</span>
+                            <span class="font-bold text-emerald-700">
+                                ${m.totalActual}/${m.totalPlanned}
+                                ${m.totalDeducted > 0 ? `<span class="text-rose-600 font-semibold ml-1">(trừ ${m.totalDeducted})</span>` : ''}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function recalculateAndRenderAll() {
             cachedStats = computeStatistics();
 
@@ -2288,6 +2555,7 @@
             if (elDeducted) elDeducted.textContent = cachedStats.totalDeducted;
             if (elActual) elActual.textContent = cachedStats.totalActual;
 
+            renderMonthlyOverview();
             renderReports();
         }
 
@@ -2412,7 +2680,9 @@
             const mData = cachedStats.monthlyMap[monthKey];
             titleEl.textContent = `THÁNG ${mData.monthNum} NĂM ${mData.yearNum}`;
 
-            const rows = Array.from(mData.groups.values()).filter(r => r.planned > 0 || r.actual > 0 || r.deducted > 0);
+            const rows = Array.from(mData.groups.values())
+                .filter(r => r.planned > 0 || r.actual > 0 || r.deducted > 0)
+                .sort(compareByClassThenSubject);
             let monthActualTotal = 0;
 
             if (rows.length === 0) {
@@ -2480,7 +2750,9 @@
             const teacher = escapeHTML(appState.config.teacherName || '........................................');
             const department = escapeHTML(appState.config.department || '....................');
 
-            const rows = Array.from(mData.groups.values()).filter(r => r.planned > 0 || r.actual > 0 || r.deducted > 0);
+            const rows = Array.from(mData.groups.values())
+                .filter(r => r.planned > 0 || r.actual > 0 || r.deducted > 0)
+                .sort(compareByClassThenSubject);
             let monthActualTotal = 0;
 
             const rowsHTML = rows.map((r, idx) => {
